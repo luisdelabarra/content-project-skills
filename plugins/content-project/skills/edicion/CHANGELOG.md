@@ -4,6 +4,30 @@ Cada versión nueva se anuncia en Content Project. Para actualizar: «Actualiza 
 GitHub) o descarga el ZIP nuevo de la lección y dáselo a Claude.
 Formato: [versión] · fecha · qué cambia para ti.
 
+## [1.6.4] · 2026-12-16
+### Arreglado
+- **Animaciones en equipos con poca memoria:** el render de gráficos metía entera la fuente de emojis de Apple
+  (183 MB) y en algunos Mac se quedaba sin memoria («JavaScript heap out of memory»). Los emojis se ven igual.
+
+## [1.6.3] · 2026-12-16
+### Arreglado
+- Cambiar una animación del banco, usar tus stocks o comparar con tu guion fallaba en algunos equipos con
+  «No module named 'numpy'». Ahora esos pasos usan el entorno de la skill, como todos los demás.
+
+## [1.6.2] · 2026-12-16
+### Arreglado
+- **Windows:** la skill no encontraba Node (`npx`) y decía que faltaba HyperFrames aunque estuviera instalado. Las
+  animaciones también se pintan ya en Windows.
+- Si la toma empieza o acaba con voz, el corte ya no se para pensando que hay un empalme encima de la voz.
+
+## [1.6.1] · 2026-12-16
+### Arreglado
+- **Instalación en Windows:** el primer paso («preparar el equipo») se cortaba con un error de caracteres en la
+  consola de Windows. Ahora todos los mensajes salen bien.
+- **Instalación en Mac con un Python muy nuevo:** si tenías instalado un Python recién salido (3.14 o 3.15), no se
+  instalaban las librerías de transcripción. Ahora la skill usa un Python hasta 3.12 si lo tienes.
+- Ya no se reparte un archivo interno del editor de animaciones que no hacía falta.
+
 ## [1.6.0] · 2026-12-16
 ### Nuevo
 - **Tu banco propio de animaciones.** Si pides un cambio en una animación del banco («más lenta», «en verde», «sin

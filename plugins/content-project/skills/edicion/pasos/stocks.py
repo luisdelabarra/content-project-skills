@@ -25,6 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import entorno  # noqa: E402,F401  (relanza con el Python de la skill)
 from util import Parada, ejecutar, ff, guardar_json, leer_json, sonda  # noqa: E402
 
 EXT = (".mp4", ".mov", ".m4v", ".mxf", ".webm")

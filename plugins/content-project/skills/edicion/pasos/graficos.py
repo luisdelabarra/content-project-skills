@@ -63,6 +63,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -143,7 +144,7 @@ def pintar_banco(BG, carpeta, T, fps_txt, marca):
         aj = T("tmp", f"banco_{b['id']}.json")
         guardar_json(aj, {"textos": b.get("textos") or {}, "pasos": b.get("pasos") or None, "velocidad": b.get("velocidad", 1), "vars": vars_ if b.get("colores_marca", True) else {}})
         salida = os.path.abspath(T("capas", f"banco_{b['id']}.webm"))
-        r = subprocess.run(["node", os.path.join(SKILL, "pasos", "banco_capa.cjs"), b.get("dir") or carpeta, b["anim"], salida, fps_txt, os.path.abspath(aj)])
+        r = subprocess.run([shutil.which("node") or "node", os.path.join(SKILL, "pasos", "banco_capa.cjs"), b.get("dir") or carpeta, b["anim"], salida, fps_txt, os.path.abspath(aj)])
         if r.returncode != 0 or not os.path.isfile(salida):
             raise Parada(f"No se pudo pintar la animación del banco «{b['anim']}».",
                          ["Lee el error de arriba. Si falta puppeteer-core: npm install --prefix pasos puppeteer-core (una vez)."])
@@ -705,8 +706,8 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: transpa
   color: {c['cristal']}; font-size: 64px; font-weight: 850; letter-spacing: -0.02em; box-shadow: 0 20px 60px {rgba(c['acento'], 0.35)}; }}
 .cta .sb {{ font-size: 44px; font-weight: 650; margin-top: 22px; text-shadow: {s['sombra']}; }}
 .cta .cursor {{ position: absolute; width: 64px; height: 64px; }}
-.emo {{ position: absolute; font-family: 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; line-height: 1; filter: drop-shadow(0 14px 22px rgba(0,0,0,.35)); }}
-.emo-in {{ font-family: 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-weight: 400; }}
+.emo {{ position: absolute; font-family: 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; line-height: 1; filter: drop-shadow(0 14px 22px rgba(0,0,0,.35)); }}
+.emo-in {{ font-family: 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-weight: 400; }}
 .lz {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; overflow: hidden; background: radial-gradient(ellipse 80% 60% at 50% 42%, #2a2418, {c['cristal']} 75%); }}
 .lz-red {{ position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   background-size: 54px 54px; }}
@@ -1564,8 +1565,10 @@ tl.seek(0);
     if a.solo_html:
         return
     num, den = (24000, 1001) if abs(fps - 23.976) < 0.01 else (30000, 1001) if abs(fps - 29.97) < 0.01 else (round(fps), 1)
-    hf = "hyperframes" if subprocess.run(["which", "hyperframes"], capture_output=True).returncode == 0 else None
-    cmd = ([hf] if hf else ["npx", "-y", "hyperframes@latest"]) + ["render", "--format", "webm", "--fps", f"{num}/{den}" if den > 1 else str(num),
+    # .emo/.emo-in no nombran «Apple Color Emoji» a propósito: HyperFrames la incrustaría entera (183 MB) y el
+    # render se queda sin memoria; Chrome la usa igual como respaldo para los emojis.
+    hf = shutil.which("hyperframes")   # «which» no existe en Windows; shutil.which además da npx.cmd con su ruta
+    cmd = ([hf] if hf else [shutil.which("npx") or "npx", "-y", "hyperframes@latest"]) + ["render", "--format", "webm", "--fps", f"{num}/{den}" if den > 1 else str(num),
                                                                    "--quality", "delivery", "--no-browser-gpu", "-o", os.path.abspath(T("capas", "graficos.webm"))]
     # --no-browser-gpu: con la GPU, el texto grande con brillo salía borroso en fotogramas sueltos (parpadeo)
     os.makedirs(T("capas"), exist_ok=True)

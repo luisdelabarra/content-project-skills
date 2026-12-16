@@ -312,6 +312,8 @@ def principal():
         tramos_control = tramos
     for i, f in tramos_control:
         for borde, nombre in ((i, "inicio"), (f, "final")):
+            if borde <= 0.02 or borde >= len(db) * PASO - 0.02:
+                continue        # el principio y el final de la toma no son empalmes: ahí no se corta nada
             ventana = db[en(borde - 0.01): en(borde + 0.01) + 1]
             if len(ventana) and ventana.max() > umbral + 8:
                 malos.append(f"{nombre} en {borde:.2f} s: hay voz ({ventana.max():.0f} dB, silencio < {umbral:.0f})")

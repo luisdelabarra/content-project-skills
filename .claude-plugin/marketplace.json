@@ -8,7 +8,7 @@
     {
       "name": "content-project",
       "source": "./plugins/content-project",
-      "version": "1.6.0",
+      "version": "1.6.4",
       "description": "Edita reels, shorts y TikToks verticales de una persona hablando a cámara, sin editor de vídeo, para alumnos de Content Project, en dos niveles: edición básica (cortes, color, subtítulos y, si tiene, stocks de su carpeta) o avanzada (con animaciones que Claude le recomienda del banco y que puede cambiar a su gusto y guardar en su banco propio)."
     }
   ]

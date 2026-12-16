@@ -18,6 +18,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import entorno  # noqa: E402,F401  (relanza con el Python de la skill)
 from util import Parada, guardar_json, leer_json, normaliza  # noqa: E402
 
 

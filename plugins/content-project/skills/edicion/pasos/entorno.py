@@ -11,6 +11,16 @@ import sys
 VENV = os.path.expanduser(os.environ.get("CP_VENV", "~/.edicion-reels-cp/venv"))
 PYTHON = os.path.join(VENV, "Scripts", "python.exe") if os.name == "nt" else os.path.join(VENV, "bin", "python")
 VERSION_MINIMA = (3, 10)
+VERSION_PREFERIDA = (3, 12)   # la más nueva con ruedas para todo (faster-whisper → av, ctranslate2)
+
+# Windows abre la consola en cp1252 y los mensajes llevan ▶ ✓ ✗ →: sin esto, el primer print revienta.
+os.environ.setdefault("PYTHONUTF8", "1")
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+for _flujo in (sys.stdout, sys.stderr):
+    try:
+        _flujo.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 
 def en_el_entorno():

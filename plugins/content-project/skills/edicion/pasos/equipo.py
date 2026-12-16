@@ -43,6 +43,8 @@ def chrome():
 
 def version(cmd):
     try:
+        # Windows: npx y npm son npx.cmd y npm.cmd; sin la ruta completa, subprocess no los encuentra.
+        cmd = [shutil.which(cmd[0]) or cmd[0], *cmd[1:]]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         return (r.stdout or r.stderr).strip().splitlines()[0] if r.returncode == 0 else None
     except Exception:
@@ -59,7 +61,7 @@ def version_python(ruta):
 
 
 def python_valido():
-    """El Python 3.10+ más nuevo que haya en el equipo, para crear el entorno."""
+    """El Python 3.10+ que haya en el equipo para crear el entorno (preferido: el más nuevo hasta 3.12)."""
     candidatos = []
     for nombre in ("python3.13", "python3.12", "python3.11", "python3.10", "python3"):
         if shutil.which(nombre):
@@ -75,10 +77,14 @@ def python_valido():
                              reverse=True)
         candidatos.append(shutil.which("python") or "")
     candidatos = [c for c in candidatos if c]
+    # No el más nuevo a ciegas: en un Python recién salido (3.14, 3.15…) faltan ruedas de av/ctranslate2 y pip intenta
+    # compilarlas y falla. Primero el más nuevo hasta 3.12, luego hasta 3.13, y solo si no hay otro, el que haya.
+    def orden(v):
+        return (v <= entorno.VERSION_PREFERIDA, v <= (3, 13), v)
     mejor = None
     for c in dict.fromkeys(candidatos):
         v = version_python(c)
-        if v and v >= entorno.VERSION_MINIMA and (mejor is None or v > mejor[1]):
+        if v and v >= entorno.VERSION_MINIMA and (mejor is None or orden(v) > orden(mejor[1])):
             mejor = (c, v)
     return mejor[0] if mejor else None
 
@@ -157,7 +163,7 @@ def instalar():
                    check=False)
     if shutil.which("npm") and not os.path.isdir(os.path.join(AQUI, "node_modules", "puppeteer-core")):
         print("▶ instalando puppeteer-core (pinta las animaciones del banco con Chrome)", flush=True)
-        subprocess.run(["npm", "install", "--silent", "--no-audit", "--no-fund", "--prefix", AQUI, "puppeteer-core"],
+        subprocess.run([shutil.which("npm"), "install", "--silent", "--no-audit", "--no-fund", "--prefix", AQUI, "puppeteer-core"],
                        check=False, shell=(os.name == "nt"))
     otros = [p for p in ("ffmpeg", "node") if not shutil.which(p)]
     if otros:
