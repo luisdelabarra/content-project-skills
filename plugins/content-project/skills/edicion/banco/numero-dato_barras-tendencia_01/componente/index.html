@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Réplica DLB del movimiento de fahiskalikavu (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+#tit { position:absolute; left:0; right:0; top:960px; text-align:center; font-size:48px; font-weight:600; text-shadow:0 4px 16px rgba(0,0,0,.6); }
+#tit b { color:var(--acento); }
+#chart { position:absolute; left:290px; top:1060px; width:500px; height:470px; }
+.bar { position:absolute; bottom:0; width:96px; border-radius:12px 12px 3px 3px; transform-origin:50% 100%; }
+#tend { position:absolute; left:0; top:0; overflow:visible; }
+#tend path { fill:none; stroke:var(--crema); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
+.et { position:absolute; left:50%; transform:translateX(-50%); --p:0; }
+.et span { display:block; padding:10px 28px; border:3px dashed rgba(244,237,224,.85); border-radius:6px; background:rgba(13,11,8,.45);
+  font-size:42px; font-weight:700; white-space:nowrap; clip-path:inset(-12px calc((1 - var(--p)) * 100% + 12px) -12px -12px); }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.4" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div id="tit">Tus reels se vuelven <b>más</b></div>
+  <div id="chart">
+    <div class="bar" style="left:0;height:192px;background:linear-gradient(to top, #6E8FB3, var(--detalle))"></div>
+    <div class="bar" style="left:134px;height:357px;background:linear-gradient(to top, #C99A1E, var(--acento))"></div>
+    <div class="bar" style="left:268px;height:255px;background:linear-gradient(to top, #C9433A, var(--alerta))"></div>
+    <div class="bar" style="left:402px;height:450px;background:linear-gradient(to top, #D9CFBD, var(--crema))"></div>
+    <svg id="tend" width="500" height="470" viewBox="0 0 500 470"><path id="lin" d="M48 238 L182 76 L316 178 L450 -12 M450 -12 L418 4 M450 -12 L448 24"/></svg>
+  </div>
+  <div class="et" style="top:1580px"><span>Rápidos</span></div>
+  <div class="et" style="top:1675px"><span>Claros</span></div>
+  <div class="et" style="top:1770px"><span>Rentables</span></div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+const BARRA = BZ(0.46, 0.14, 0.32, 0.66);   // medido: ≈ sine.inOut, 0,50 s
+tl.fromTo('#tit', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: SUAVE }, 0);
+[.23, .27, .33, .40].forEach((t, i) => tl.fromTo(document.querySelectorAll('.bar')[i], { scaleY: 0 }, { scaleY: 1, duration: .5, ease: BARRA }, t));
+const lin = document.getElementById('lin'), L = lin.getTotalLength();
+tl.fromTo(lin, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: .95, ease: 'sine.inOut' }, .3);
+// etiquetas en cuadro punteado: una cada 0,75 s (medido)
+document.querySelectorAll('.et').forEach((e, i) => {
+  tl.to(e, { '--p': 1, duration: .35, ease: SUAVE }, 1.1 + i * .75);
+  tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: .1 }, 1.1 + i * .75);
+});
+tl.fromTo('#deriva', { scale: 1 }, { scale: 1.02, duration: 3.4, ease: 'none', transformOrigin: '50% 70%' }, 0);
+tl.to({}, { duration: 3.4 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

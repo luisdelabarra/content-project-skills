@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Réplica de las miniaturas del reel de yassen_talaat1 (arriba izq., 3,75–4,9 s), medida fotograma a fotograma a 30 fps: un trazo corto aparece justo antes (fotogramas 2–4); la 1.ª tarjeta nace pequeña y desenfocada y crece hasta su sitio en 0,14 s (fotogramas 4–8); la 2.ª entra en el fotograma 9 y la 3.ª en el 11, ambas desde muy cerca (escala ~1,6, muy desenfocadas) y se posan en 0,22 s y 0,27 s. Quedan apiladas y solapadas, la nueva encima y un poco girada. Cada tarjeta lleva un emoji o elemento que se cambia en la pestaña Textos. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+#g { position:absolute; left:0; top:1000px; width:420px; height:560px; }
+.mini { position:absolute; width:150px; height:180px; border-radius:18px; border:3px solid var(--crema);
+  background:linear-gradient(160deg, rgba(245,197,58,.92), rgba(13,11,8,.9)); box-shadow:0 12px 28px rgba(0,0,0,.5); opacity:0;
+  display:flex; align-items:center; justify-content:center; }
+.mini span { font-size:84px; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+#traz { position:absolute; left:170px; top:-30px; overflow:visible; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.4" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div id="g">
+    <svg id="traz" width="60" height="60"><path id="tp" d="M6 50 L 44 8" fill="none" stroke="#F5C53A" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="mini" id="m1" style="left:95px; top:0; z-index:1"><span>🎬</span></div>
+    <div class="mini" id="m2" style="left:65px; top:135px; z-index:2"><span>✂️</span></div>
+    <div class="mini" id="m3" style="left:85px; top:275px; z-index:3"><span>🎧</span></div>
+  </div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+// medido a 30 fps en la referencia (ver nota del archivo)
+const tp = document.getElementById('tp'), L = tp.getTotalLength(); tp.style.strokeDasharray = L;
+tl.fromTo(tp, { strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, duration: .07, ease: 'none' }, .067).to(tp, { opacity: 0, duration: .03 }, .133);
+// 1.ª: nace pequeña y desenfocada y crece hasta su sitio (fotogramas 4–8)
+tl.fromTo('#m1', { opacity: 0, scale: .3, rotation: 10, filter: 'blur(12px)' }, { opacity: 1, scale: 1, rotation: 5, filter: 'blur(0px)', duration: .14, ease: 'power2.out' }, .133);
+// 2.ª y 3.ª: entran desde muy cerca (escala ~1,6, muy desenfocadas) y se posan encima de la anterior
+// el desenfoque se va más tarde que el tamaño: en la referencia la 3.ª sigue borrosa hasta el fotograma 18–19
+tl.fromTo('#m2', { opacity: 0, scale: 1.55, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: .22, ease: 'power2.out' }, .3);
+tl.fromTo('#m2', { filter: 'blur(18px)' }, { filter: 'blur(0px)', duration: .24, ease: 'power1.in' }, .3);
+tl.fromTo('#m3', { opacity: 0, scale: 1.65, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: .27, ease: 'power2.out' }, .367);
+tl.fromTo('#m3', { filter: 'blur(22px)' }, { filter: 'blur(0px)', duration: .26, ease: 'power1.in' }, .367);
+tl.set('.mini', { opacity: 1 }, .5);
+tl.to('#g', { opacity: 0, filter: 'blur(10px)', duration: .25, ease: 'power2.in' }, 2.15);
+tl.to({}, { duration: 2.4 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

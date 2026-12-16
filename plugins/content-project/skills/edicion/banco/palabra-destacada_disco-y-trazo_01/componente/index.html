@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · palabra-destacada_disco-y-trazo_01 · movimiento medido de la referencia Uzerve…297 (solo el movimiento).
+     Variables: colores, emoji, etiqueta, palabra 1 y 2, duración. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --fondo: #F4EDE0; --tinta: #0D0B08; --acento: #F5C53A; }
+@font-face { font-family: 'DLB Sistema'; src: local('SF Pro Display'), local('SFProDisplay-Semibold'), local('SF Pro'); }
+@font-face { font-family: 'DLB Serif'; font-style: italic; font-weight: 700; src: local('New York Bold Italic'), local('AppleGaramond-BoldItalic'); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); font-family: 'DLB Sistema', 'Inter', sans-serif; color: var(--tinta); }
+.luz { position: absolute; inset: -300px; opacity: .55;
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(13,11,8,.16) 18% 24%, transparent 24% 40%, rgba(13,11,8,.14) 40% 46%, transparent 46% 62%, rgba(13,11,8,.12) 62% 68%, transparent 68%),
+    linear-gradient(25deg, transparent 0 30%, rgba(13,11,8,.12) 30% 34%, transparent 34% 66%, rgba(13,11,8,.1) 66% 70%, transparent 70%);
+  filter: blur(38px); }
+.grano { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 40%, transparent 50%, rgba(13,11,8,.18)); }
+.zona { position: absolute; inset: 0; }
+.tag { position: absolute; right: 70px; top: 120px; padding: 12px 26px; border-radius: 999px; background: var(--tinta); color: var(--acento);
+  font-size: 30px; font-weight: 800; letter-spacing: .16em; }
+.etq { position: absolute; left: 0; width: 1080px; text-align: center; top: 500px; font-size: 76px; font-weight: 600; letter-spacing: -0.01em; }
+.disco { position: absolute; left: 540px; top: 860px; width: 0; height: 0; }
+.disco .c { position: absolute; left: -255px; top: -255px; width: 510px; height: 510px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a3326, var(--tinta) 70%); border: 7px solid var(--acento);
+  box-shadow: 0 40px 90px rgba(13,11,8,.35), inset 0 0 80px rgba(0,0,0,.5); }
+.disco .e { position: absolute; left: -160px; top: -160px; width: 320px; height: 320px; background: url(cerebro_hf.png) center / 300px auto no-repeat; filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+.titulo { position: absolute; left: 0; width: 1080px; top: 1120px; text-align: center; white-space: nowrap; }
+.p1 { display: inline-block; font-size: 120px; font-weight: 600; letter-spacing: -0.02em; vertical-align: baseline; }
+.p2 { position: relative; display: inline-block; font-family: 'DLB Serif', Georgia, serif; font-style: italic; font-weight: 700; font-size: 168px; letter-spacing: -0.02em; margin-left: 44px; }
+.trazo { position: absolute; left: 30px; top: 1080px; width: 1020px; height: 300px; overflow: visible; }
+.trazo path { fill: none; stroke: var(--tinta); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ondas { position: absolute; left: 0; bottom: 0; width: 1080px; height: 340px; }
+.ondas path { fill: none; stroke: var(--tinta); stroke-width: 2; opacity: .35; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5.000" data-width="1080" data-height="1920">
+  <div class="luz" id="luz"></div><div class="grano"></div>
+  <div class="zona" id="zona">
+    <div class="tag" id="tag">EDICIÓN · IA</div>
+    <div class="etq" id="etq">Lo que importa</div>
+    <div class="disco" id="disco"><div class="c" id="dc"></div><div class="e" id="de"></div></div>
+    <div class="titulo"><span class="p1" id="p1">Tu</span><span class="p2" id="p2">criterio</span></div>
+    <svg class="trazo" viewBox="0 0 1020 300"><path id="tr" d="M40 275 C 150 270, 260 255, 340 215 C 330 120, 460 40, 640 38 C 860 36, 950 90, 940 140 C 930 200, 800 238, 630 238 C 470 238, 350 200, 352 140 C 354 80, 450 44, 600 40"/></svg>
+    <svg class="ondas" id="ondas" viewBox="0 0 1080 340"></svg>
+  </div>
+</div>
+<script>
+function bz(a, b, c, d) { const X = s => ((1 - 3*c + 3*a)*s + (3*c - 6*a))*s*s + 3*a*s, Y = s => ((1 - 3*d + 3*b)*s + (3*d - 6*b))*s*s + 3*b*s;
+  return t => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, m = t; for (let i = 0; i < 30; i++) { m = (lo + hi) / 2; if (X(m) < t) lo = m; else hi = m; } return Y(m); }; }
+const SUAVE = bz(0.22, 1, 0.36, 1);
+// ondas: 9 líneas paralelas tipo «topográfico»
+const ond = document.getElementById("ondas");
+for (let k = 0; k < 9; k++) { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  let d = ""; for (let x = 0; x <= 1080; x += 20) { const y = 300 - k * 14 - 110 * Math.exp(-Math.pow((x - 300 - k * 25) / 170, 2)) - 40 * Math.sin(x / 130 + k * .3); d += (x ? " L" : "M") + x + " " + y.toFixed(1); }
+  p.setAttribute("d", d); p.classList.add("on"); ond.appendChild(p); }
+const tl = gsap.timeline({ paused: true });
+const VEL = 0.6;                                 // regla de Luis (2026-12-10): wiggle aún más lento (antes 0,8)
+// fondo: la luz de ventana se desplaza despacio todo el clip
+tl.fromTo("#luz", { x: -40, y: -20 }, { x: 40, y: 20, duration: 5, ease: "none" }, 0);
+// 0,00-0,50: solo fondo; la etiqueta superior entra
+tl.fromTo("#tag", { opacity: 0, x: 60, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.5, ease: SUAVE }, 0.1);
+// 0,56: el disco nace de un punto y crece rápido frenando hasta 1,6 s (medido: 0→1,12 del tamaño final) ...
+tl.fromTo("#dc", { scale: 0 }, { scale: 1.13, duration: 1.1, ease: "power3.out" }, 0.56);   // medido: entre cubic y quart
+// ... y se asienta MUY despacio (1,13 → 1,0 entre 1,66 y 4,5 s, frenando)
+tl.to("#dc", { scale: 1.0, duration: 2.9, ease: "power2.out" }, 1.66);
+tl.fromTo("#de", { scale: 0.25, rotation: -18, opacity: 0 }, { scale: 1.08, rotation: -4, opacity: 1, duration: 1.1, ease: "power3.out" }, 0.62);
+tl.to("#de", { scale: 1.0, rotation: 2, duration: 2.9, ease: "power2.out" }, 1.72);
+// etiqueta escrita a la vez que el disco
+tl.fromTo("#etq", { opacity: 0, y: 14, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: SUAVE }, 0.58);
+// 1,0 s: palabra 1 sale del desenfoque; 1,6 s: palabra 2 entra desde la derecha
+tl.fromTo("#p1", { opacity: 0, x: -30, filter: "blur(16px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: SUAVE }, 1.0);
+tl.fromTo("#p2", { opacity: 0, x: 120, filter: "blur(18px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.6, ease: SUAVE }, 1.6);
+// 2,0-3,0 s: trazo a mano (lápiz) que viene desde la izquierda y rodea la palabra 2
+tl.fromTo("#tr", { strokeDasharray: (i, el) => { const L = el.getTotalLength() + 2; return L + " " + L; }, strokeDashoffset: (i, el) => el.getTotalLength() + 2, opacity: 0 },
+  { strokeDashoffset: 0, opacity: 1, duration: 1.0, ease: "power2.inOut" }, 2.0);
+// 4,2 s: ondas que se dibujan abajo
+tl.fromTo("#ondas .on", { strokeDasharray: "1400 1400", strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 0.9, ease: SUAVE, stagger: 0.04 }, 4.15);
+// wiggle suave de todo el contenido (regla de Luis), 20 % más lento
+tl.to({}, { duration: 5, ease: "none", onUpdate: () => { const t = tl.time() * VEL, z = document.getElementById("zona");
+  z.style.translate = `${(5 * (0.6 * Math.sin(t * 4.1) + 0.4 * Math.sin(t * 7.3))).toFixed(2)}px ${(5 * (0.6 * Math.sin(t * 3.4 + 1) + 0.4 * Math.sin(t * 8.9))).toFixed(2)}px`;
+  z.style.rotate = `${(0.3 * Math.sin(t * 2.7)).toFixed(3)}deg`; } }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

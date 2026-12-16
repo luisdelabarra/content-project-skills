@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Réplica DLB del movimiento de Motiondesigners2D 02 (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+.col { position:absolute; bottom:340px; width:150px; display:flex; flex-direction:column; align-items:center; }
+.bar { width:150px; border-radius:14px 14px 4px 4px; transform-origin:50% 100%; position:relative; }
+.bar::after { content:""; position:absolute; left:0; right:0; top:100%; height:140px; border-radius:4px; opacity:.35;
+  background:linear-gradient(to bottom, currentColor, transparent); }
+#b1 { height:480px; background:var(--acento); color:var(--acento); box-shadow:0 0 50px rgba(245,197,58,.35); }
+#b2 { height:240px; background:rgba(244,237,224,.78); color:rgba(244,237,224,.78); }
+.lbl { font-size:40px; font-weight:800; margin-bottom:16px; white-space:nowrap; text-shadow:0 4px 16px rgba(0,0,0,.6); }
+.lbl small { display:block; font-size:28px; font-weight:600; opacity:.75; text-align:center; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.6" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div class="col" style="left:300px"><div class="lab"><div class="lbl">Con DLB<small>15 reels</small></div></div><div class="bar" id="b1"></div></div>
+  <div class="col" style="left:630px"><div class="lab"><div class="lbl">Tú solo<small>7 reels</small></div></div><div class="bar" id="b2"></div></div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+const CRECER = BZ(0.42, 0.23, 0.63, 0.87);   // medido: 1,64 s, las dos a la vez
+tl.fromTo('.lbl', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35, ease: SUAVE, stagger: .06 }, 0);
+tl.fromTo('.bar', { scaleY: .02 }, { scaleY: 1, duration: 1.64, ease: CRECER }, .16);
+// la etiqueta sube encima de su barra
+tl.fromTo('.col:nth-child(1) .lab', { y: 470 }, { y: 0, duration: 1.64, ease: CRECER }, .16);
+tl.fromTo('.col:nth-child(2) .lab', { y: 235 }, { y: 0, duration: 1.64, ease: CRECER }, .16);
+tl.fromTo('#deriva', { scale: 1 }, { scale: 1.02, duration: 2.6, ease: 'none', transformOrigin: '50% 70%' }, 0);
+tl.to({}, { duration: 2.6 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

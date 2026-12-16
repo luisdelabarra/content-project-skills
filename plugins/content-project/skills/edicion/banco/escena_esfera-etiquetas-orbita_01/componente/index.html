@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Medido en la referencia: etiquetas cada ~0,07 s con salto (back.out) y desenfoque; destello en negativo de 2 fotogramas; salida en barrido de ~0,2 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son DLB. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+#root { background:#0D0B08; }
+#bg { position:absolute; inset:0; background:radial-gradient(70% 45% at 50% 50%, #2a2418 0%, #0D0B08 70%); }
+#tit { position:absolute; left:0; width:1080px; top:470px; text-align:center; font-size:58px; font-weight:600; line-height:1.15; }
+#tit i { font-family:Georgia,serif; color:var(--acento); font-size:72px; }
+#esf { position:absolute; left:340px; top:760px; width:400px; height:400px; }
+#ring { position:absolute; left:300px; top:720px; width:480px; height:480px; border-radius:50%; border:10px solid rgba(245,197,58,.85);
+  box-shadow:0 0 50px rgba(245,197,58,.55), inset 0 0 40px rgba(245,197,58,.35); }
+.tag { position:absolute; padding:16px 26px 18px; border-radius:22px; background:var(--crema); color:var(--negro); font-size:30px; font-weight:700;
+  box-shadow:0 14px 30px rgba(0,0,0,.45); white-space:nowrap; opacity:0; }
+.tag u { display:block; width:52px; height:14px; margin:0 auto 8px; border-radius:7px; background:var(--acento); text-decoration:none; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.6" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div id="esc"><div id="bg"></div>
+  <div id="tit">Todo empieza<br>con <i>una idea</i></div>
+  <div id="ring"></div>
+  <svg id="esf" viewBox="0 0 400 400"><defs>
+    <filter id="tex"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .96  0 0 0 0 .77  0 0 0 0 .23  0 0 0 1.4 -.35"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="sh" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#b8902a"/><stop offset="1" stop-color="#2a2010"/></radialGradient></defs>
+    <circle cx="200" cy="200" r="190" fill="url(#sh)"/><circle cx="200" cy="200" r="190" fill="#000" filter="url(#tex)" opacity=".55"/></svg>
+  </div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+const esc = document.getElementById('esc');
+const T = [['Guion',250,780],['Corte',760,800],['Subtítulos',170,960],['Color',800,980],['Sonido',230,1150],['Zoom',780,1160],['Gráficos',420,1250],['Ritmo',640,700],['Gancho',380,690],['Música',620,1270]];
+// Las etiquetas giran despacio alrededor de la esfera (contenedor #orb) y cada una flota: nada se queda quieto
+// (regla de Luis). Sin destellos: el «negativo» de 2 fotogramas de la referencia parecía un error (2026-12-15).
+const orb = document.createElement('div'); orb.id = 'orb'; orb.style.cssText = 'position:absolute;inset:0;transform-origin:540px 960px'; esc.appendChild(orb);
+const ola = (f, fase) => (x) => Math.sin(x * Math.PI * 2 * f + fase);          // vaivén continuo (factor −1…1)
+T.forEach(([t, x, y], i) => { const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = '<u></u>' + t; d.style.left = x + 'px'; d.style.top = y + 'px'; orb.appendChild(d);
+  tl.fromTo(d, { opacity: 0, scale: 1.6, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .32, ease: SUAVE }, .45 + i * .07);
+  tl.fromTo(d, { x: (480 - x) * .12, y: (960 - y) * .12 }, { x: (x - 480) * .05, y: (y - 960) * .05, duration: 3.1, ease: SUAVE }, .45 + i * .07);
+  tl.fromTo(d, { rotation: 0 }, { rotation: -16, duration: 3.6, ease: 'none' }, 0);               // contra-giro: el texto queda derecho
+  tl.fromTo(d, { yPercent: 0 }, { yPercent: 11, duration: 3.6, ease: ola(.55, i * .9) }, 0); });    // flota
+tl.fromTo(orb, { rotation: 0 }, { rotation: 16, duration: 3.6, ease: 'none' }, 0);                  // órbita lenta
+// entrada: todo llega desde cerca de la cámara (grande y desenfocado) desde el primer fotograma, sin pantalla vacía
+tl.fromTo('#bg', { scale: 1.25, opacity: .4 }, { scale: 1, opacity: 1, duration: .6, ease: SUAVE }, 0);
+tl.fromTo('#ring', { scale: 1.7, opacity: 0, filter: 'blur(18px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .45, ease: SUAVE }, 0);
+tl.fromTo('#esf', { scale: 1.9, opacity: 0, filter: 'blur(22px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .5, ease: SUAVE }, .03);
+tl.fromTo('#esf', { rotation: -30 }, { rotation: 60, duration: 3.6, ease: 'none' }, 0);             // la esfera gira siempre
+tl.fromTo('#ring', { boxShadow: '0 0 50px rgba(245,197,58,.55), inset 0 0 40px rgba(245,197,58,.35)' },
+  { boxShadow: '0 0 90px rgba(245,197,58,.8), inset 0 0 60px rgba(245,197,58,.5)', duration: 3.6, ease: (x) => (Math.sin(x * Math.PI * 2 * .5) + 1) / 2 }, .45);   // el anillo respira (0…1: sin valores negativos)
+tl.fromTo('#tit', { opacity: 0, y: 30, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .4, ease: SUAVE }, .12);
+tl.fromTo('#tit', { yPercent: 0 }, { yPercent: 4, duration: 3.6, ease: ola(.4, 1) }, .5);
+// salida en barrido
+tl.to(esc, { x: -700, scale: 1.15, opacity: 0, filter: 'blur(30px)', duration: .22, ease: 'power3.in' }, 3.35);
+tl.to({}, { duration: 3.6 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

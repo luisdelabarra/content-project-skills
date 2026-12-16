@@ -1,0 +1,38 @@
+LICENCIA DE USO · edicion-content-project (edición Content Project de edicion-reels-cp)
+© 2026 Luis de la Barra. Todos los derechos reservados, salvo lo que se permite expresamente aquí.
+
+Esta skill (los archivos de este repositorio, incluidos el bono, los scripts, las guías, las animaciones y los
+efectos de sonido) se entrega solo a alumnos de Content Project mientras forman parte del programa, como licencia
+personal, no exclusiva e intransferible.
+
+PUEDES
+- Instalarla y usarla en tus propios equipos para editar tus vídeos.
+- Usarla para editar vídeos de tus propios clientes, también cobrando por ese servicio de edición.
+- Modificarla para tu propio uso.
+
+NO PUEDES
+- Venderla, revenderla, alquilarla ni sublicenciarla, sola o dentro de un paquete, curso, plantilla, comunidad,
+  membresía o producto, con o sin cambios.
+- Compartirla, regalarla, publicarla ni redistribuirla, completa o en partes, ni dar acceso a este repositorio a
+  otras personas (tampoco a tus clientes ni a tu equipo: cada persona necesita su propia licencia).
+- Instalarla en equipos de terceros ni ofrecerla como servicio para que otros la usen.
+- Publicar una versión modificada o derivada, ni presentarla como tuya.
+- Quitar o cambiar este aviso o la autoría.
+
+Los vídeos que hagas con la skill son tuyos (o de tus clientes, según lo que acuerdes con ellos).
+
+La licencia termina automáticamente si incumples cualquiera de estas condiciones. Al terminar, debes borrar todas
+tus copias.
+
+La skill se entrega «tal cual», sin garantías de ningún tipo. El autor no responde de los daños o pérdidas que
+pueda causar su uso.
+
+PIEZAS DE TERCEROS (no van dentro de la skill: cada equipo las instala aparte, con su propia licencia)
+- HyperFrames (gráficos): Apache-2.0
+- GSAP (animación, se carga desde su CDN): licencia estándar de GSAP, uso gratuito
+- ffmpeg: LGPL / GPL según la compilación
+- faster-whisper y el modelo Whisper: MIT
+- numpy · OpenCV · matplotlib · scipy: BSD · Apache-2.0 · PSF · BSD
+- Fuente San Francisco (SF Pro): de Apple, NO se incluye; se usa solo si está instalada. Alternativa: Inter (OFL).
+
+Los efectos de sonido de sonidos/ se generan por síntesis con sonidos/generar.py y están cubiertos por esta licencia.

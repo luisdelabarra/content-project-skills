@@ -1,0 +1,92 @@
+{
+ "_que_es": "Marca base de edicion. En el paso 1 (Mi marca) se copia a <Mis reels>/00_mi-marca/marca.json con tus valores; lo que esté en tu marca.json manda sobre este archivo. No edites este: se sustituye en cada actualización.",
+ "nombre": "",
+ "fuente": {
+  "principal": "SF Pro Display",
+  "alternativa": "Inter",
+  "cursiva": "Apple Garamond Bold Italic",
+  "_nota": "San Francisco (SF Pro) solo se usa si está instalada (Mac). La skill no la incluye. En Windows se usa Inter."
+ },
+ "colores": {
+  "principal": "#F5C53A",
+  "acento": "#F5C53A",
+  "texto": "#FFFFFF",
+  "cristal": "#0D0B08",
+  "crema": "#F4EDE0",
+  "detalle": "#9DB9DA",
+  "alerta": "#FF5A4E",
+  "_nota": "principal = color de marca; acento = palabra clave de los subtítulos y detalles; cristal = fondo de tarjetas."
+ },
+ "subtitulos": {
+  "tam": 62,
+  "peso": 650,
+  "tam_clave": 104,
+  "peso_clave": 850,
+  "mayusculas_clave": true,
+  "sombra": "0 4px 18px rgba(0,0,0,0.40)",
+  "posicion": "tercio_inferior",
+  "palabras_por_golpe": "2-4",
+  "_nota": "Blancos (colores.texto) con sombra oscura al 40 % y la palabra clave en colores.acento. posicion: tercio_inferior o bajo_cara."
+ },
+ "tarjetas": {
+  "radio": 32,
+  "opacidad_cristal": 0.6,
+  "borde_acento": 0.35
+ },
+ "camara": {
+  "perfil": "dinamico",
+  "max": 1.08,
+  "punch": {
+   "desde": 1.25,
+   "cerca": 1.15,
+   "fotogramas": 24,
+   "curva": [
+    0.12,
+    1.01,
+    0.55,
+    0.97
+   ],
+   "_nota": "Por defecto: zoom out 25 % en 24 fotogramas (a 30 fps) con una curva muy marcada; se alterna con zoom in. Quitar «punch» = zooms antiguos."
+  }
+ },
+ "imagen": {
+  "contraste": 1.06,
+  "saturacion": 1.08
+ },
+ "musica": "no",
+ "zona_segura": {
+  "arriba": 220,
+  "abajo": 380,
+  "derecha": 140,
+  "izquierda": 60
+ },
+ "fps": 30,
+ "sonido": {
+  "efectos_bajo_voz": 8,
+  "separacion_efectos": 2.0
+ },
+ "muletillas_que_quedan": [],
+ "reglas_propias": [],
+ "cortes": {
+  "antes_fotogramas": 1,
+  "despues_fotogramas": 1,
+  "pausa": 0.3,
+  "cola": 0.4,
+  "sibilante": 0.25,
+  "_nota": "Margen alrededor de la voz real, en fotogramas (1 = pegado). Si tu marca da «antes»/«despues» en segundos, mandan esos. pausa = silencio máximo entre frases (s). cola = aire tras la última palabra (s). sibilante: 0,25 = «s» finales enteras; 0 = en seco."
+ },
+ "movimiento": {
+  "estilo": "suave",
+  "deriva": 0.03,
+  "_nota": "suave = SUAVE, cubic-bezier(0.22, 1, 0.36, 1), sin rebote, con desenfoque y acercamiento lento; rapido = entradas cortas con rebote. Ver references/estilos-motion.md."
+ },
+ "mezcla": {
+  "completas": [
+   3,
+   4
+  ],
+  "dividida": 1,
+  "abajo": 1,
+  "_nota": "Por defecto: en cada reel 3-4 animaciones a pantalla completa (tapando cortes) + animaciones bajo la persona + pantalla dividida. En reels de menos de 25 s, una completa menos."
+ }
+}

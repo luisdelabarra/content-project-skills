@@ -1,0 +1,282 @@
+[
+ {
+  "nombre": "palabra-destacada_disco-y-trazo_01",
+  "categoria": "palabra-destacada",
+  "descripcion": "Fondo claro con luz de ventana que se mueve; un disco nace de un punto, se pasa un 13 % y se asienta despacio con un emoji dentro; etiqueta arriba, dos palabras (sans + serif) y un trazo a lápiz que rodea la segunda; ondas que se dibujan abajo.",
+  "duracion_s": 5.0,
+  "estado": "Aprobada",
+  "notas": "Ajustes de Luis: círculo 510 px, emoji 🧠 en PNG nítido (cerebro.png, 300 px), «Lo que importa» 76 px pegado al círculo, título subido, wiggle velocidad 0,6. Cerebro cambiado por imagen generada en Higgsfield (gpt_image_2_6 + quitar fondo, 2026-12-10): componente/cerebro_hf.png. Luis eligió el cerebro de Higgsfield.",
+  "titulo": "Disco y trazo a lápiz",
+  "tipo": "pantalla completa"
+ },
+ {
+  "nombre": "numero-dato_milestone-particulas_01",
+  "titulo": "Milestone de partículas",
+  "categoria": "numero-dato",
+  "descripcion": "Miles de partículas forman una cifra grande («10 h») con una línea y etiqueta que aparecen debajo.",
+  "duracion_s": 3.02,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "numero-dato_grafico-barras-morph_01",
+  "titulo": "Gráfico de barras que se funde",
+  "categoria": "numero-dato",
+  "descripcion": "15 barras crecen una a una y se funden en un solo bloque con el total.",
+  "duracion_s": 4.48,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "tarjeta-imagen_vidrio-enfoque_01",
+  "titulo": "Enfoque de vidrio",
+  "categoria": "tarjeta-imagen",
+  "descripcion": "Tarjeta de vidrio esmerilado y una lente que enfoca un dato mientras el resto se oscurece.",
+  "duracion_s": 2.43,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "lista-pasos_caminos-que-fluyen_01",
+  "titulo": "Caminos que fluyen",
+  "categoria": "lista-pasos",
+  "descripcion": "Un círculo de origen alimenta varios destinos con líneas que fluyen con puntos.",
+  "duracion_s": 2.6,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "tarjeta-imagen_collage-vox_01",
+  "titulo": "Collage estilo Vox",
+  "categoria": "tarjeta-imagen",
+  "descripcion": "Papel rasgado con trama de puntos, recorte en blanco y negro, hora y sello rojo, animado «a dos».",
+  "duracion_s": 2.9,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "interfaz_pestanas-a-paneles_01",
+  "titulo": "Pestañas → paneles",
+  "categoria": "interfaz",
+  "descripcion": "Comparación con pestañas que se convierten en paneles («Editando tú» vs «Con DLB»).",
+  "duracion_s": 2.95,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "texto-cinetico_letras-elasticas_01",
+  "titulo": "Letras elásticas",
+  "categoria": "texto-cinetico",
+  "descripcion": "Letras que se estiran y se asientan con un rebote elástico.",
+  "duracion_s": 1.4,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "cta_boton-a-chat_01",
+  "titulo": "Botón → chat",
+  "categoria": "cta",
+  "descripcion": "Un cursor pulsa «Escríbeme» y el botón se abre en una conversación.",
+  "duracion_s": 2.85,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "logo_logo-de-particulas_01",
+  "titulo": "Logo de partículas",
+  "categoria": "logo",
+  "descripcion": "Partículas que se juntan y forman el logo «DLB».",
+  "duracion_s": 1.87,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "gancho_texto-enmascarado_01",
+  "titulo": "Texto enmascarado",
+  "categoria": "gancho",
+  "descripcion": "Una barra cruza y descubre cada línea del gancho («PERDIENDO», «10 HORAS»).",
+  "duracion_s": 3.02,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "numero-dato_panel-zoom_01",
+  "titulo": "Panel con zoom",
+  "categoria": "numero-dato",
+  "descripcion": "Panel de 4 datos que cuentan y la cámara hace zoom al importante mientras el resto se desenfoca.",
+  "duracion_s": 4.48,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "texto-cinetico_texto-a-diseno_01",
+  "titulo": "Texto → diseño",
+  "categoria": "texto-cinetico",
+  "descripcion": "Una frase grande se encoge y se convierte en el título de una tarjeta de semana.",
+  "duracion_s": 2.43,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "lista-pasos_tarjetas-apiladas_01",
+  "titulo": "Tarjetas apiladas",
+  "categoria": "lista-pasos",
+  "descripcion": "Cada palabra entra como una tarjeta que empuja a la anterior hacia atrás.",
+  "duracion_s": 2.6,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "interfaz_busqueda-resultados_01",
+  "titulo": "Búsqueda → resultados",
+  "categoria": "interfaz",
+  "descripcion": "Se escribe una búsqueda, salen resultados y aparece un aviso rojo.",
+  "duracion_s": 2.9,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "interfaz_cambio-perspectiva-3d_01",
+  "titulo": "Cambio de perspectiva 3D",
+  "categoria": "interfaz",
+  "descripcion": "Una tarjeta plana se abre en 3D en capas (Corte, Subtítulos, Gráficos, Sonido y color).",
+  "duracion_s": 2.95,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "interfaz_dock-magnetico_01",
+  "titulo": "Dock magnético",
+  "categoria": "interfaz",
+  "descripcion": "Barra de iconos tipo Mac donde cada icono crece al pasar.",
+  "duracion_s": 1.4,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "cta_tarjeta-a-app_01",
+  "titulo": "Tarjeta → app de mensajes",
+  "categoria": "cta",
+  "descripcion": "Una tarjeta pequeña «Escríbeme» se abre en una app de mensajes completa.",
+  "duracion_s": 2.85,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "tarjeta-imagen_revelado-foto_01",
+  "titulo": "Revelado de foto",
+  "categoria": "tarjeta-imagen",
+  "descripcion": "Un bloque amarillo y luego la foto entra con un barrido, con la marca debajo.",
+  "duracion_s": 1.87,
+  "tipo": "capa sobre video",
+  "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
+  "estado": "Replicada"
+ },
+ {
+  "nombre": "palabra-destacada_cuadro-seleccion-cursor_01",
+  "titulo": "Cuadro de selección con cursor",
+  "categoria": "palabra-destacada",
+  "descripcion": "Réplica DLB del movimiento de Grace Studio57 (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después.",
+  "tipo": "capa sobre video",
+  "duracion_s": 3.2,
+  "estado": "Aprobada",
+  "notas": "Capa transparente para poner bajo la cara. Textos de ejemplo: cámbialos en el visor. Solo se copió el movimiento."
+ },
+ {
+  "nombre": "lista-pasos_tarjeta-colgada-lista_01",
+  "titulo": "Tarjeta colgada con lista",
+  "categoria": "lista-pasos",
+  "descripcion": "Réplica DLB del movimiento de Motiondesigners2D 01 (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s.",
+  "tipo": "capa sobre video",
+  "duracion_s": 3.0,
+  "estado": "Aprobada",
+  "notas": "Capa transparente para poner bajo la cara. Textos de ejemplo: cámbialos en el visor. Solo se copió el movimiento."
+ },
+ {
+  "nombre": "numero-dato_barras-comparadas_01",
+  "titulo": "Dos barras que se comparan",
+  "categoria": "numero-dato",
+  "descripcion": "Réplica DLB del movimiento de Motiondesigners2D 02 (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura.",
+  "tipo": "capa sobre video",
+  "duracion_s": 2.6,
+  "estado": "Aprobada",
+  "notas": "Capa transparente para poner bajo la cara. Textos de ejemplo: cámbialos en el visor. Solo se copió el movimiento."
+ },
+ {
+  "nombre": "numero-dato_barras-tendencia_01",
+  "titulo": "Barras con tendencia y etiquetas",
+  "categoria": "numero-dato",
+  "descripcion": "Réplica DLB del movimiento de fahiskalikavu (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s.",
+  "tipo": "capa sobre video",
+  "duracion_s": 3.4,
+  "estado": "Aprobada",
+  "notas": "Capa transparente para poner bajo la cara. Textos de ejemplo: cámbialos en el visor. Solo se copió el movimiento."
+ },
+ {
+  "nombre": "tarjeta-imagen_miniaturas-emojis_01",
+  "titulo": "Miniaturas con emojis que se apilan",
+  "categoria": "tarjeta-imagen",
+  "descripcion": "Tres tarjetas con un emoji o elemento dentro se apilan a la izquierda: la primera crece desde pequeña y las otras caen desde muy cerca, desenfocadas, encima de la anterior.",
+  "tipo": "capa sobre video",
+  "duracion_s": 2.4,
+  "estado": "Aprobada",
+  "notas": "Réplica de las miniaturas del reel de yassen_talaat1 (arriba izq., 3,75–4,9 s), medida fotograma a fotograma a 30 fps: un trazo corto aparece justo antes (fotogramas 2–4); la 1.ª tarjeta nace pequeña y desenfocada y crece hasta su sitio en 0,14 s (fotogramas 4–8); la 2.ª entra en el fotograma 9 y la 3.ª en el 11, ambas desde muy cerca (escala ~1,6, muy desenfocadas) y se posan en 0,22 s y 0,27 s. Quedan apiladas y solapadas, la nueva encima y un poco girada. Cada tarjeta lleva un emoji o elemento que se cambia en la pestaña Textos. Va a la izquierda, al lado de la cara y sin taparla: si la persona está descentrada, muévela en el código (#g)."
+ },
+ {
+  "nombre": "gancho_titulo-pixeles-zoom_01",
+  "titulo": "Título con zoom y revelado de píxeles",
+  "categoria": "gancho",
+  "descripcion": "Entrada con golpe de zoom y desenfoque; palabras pequeñas a los lados, una línea cae y la palabra clave aparece entre bloques de píxeles; debajo entran miniaturas y una frase palabra a palabra.",
+  "tipo": "capa sobre video",
+  "duracion_s": 3.0,
+  "estado": "Replicada",
+  "notas": "Medido en la referencia: golpe de zoom 1,6 → 1,0 en 0,33 s (frenada fuerte, expo.out); bloques de píxeles a los 0,07 s y palabra nítida en 0,3 s; miniaturas cada 0,1 s. Respeta la zona de la cara: va bajo la cara (o es pantalla completa)."
+ },
+ {
+  "nombre": "tarjeta-imagen_cristal-precio-valor_01",
+  "titulo": "Tarjeta de cristal: de precio a valor",
+  "categoria": "tarjeta-imagen",
+  "descripcion": "Una tarjeta de cristal cae con desenfoque; un trazo la rodea, unos bloques «escriben» y sale la idea con una ✕; luego se encoge en un botón con cursor y la idea cambia a la buena con un anillo.",
+  "tipo": "capa sobre video",
+  "duracion_s": 4.2,
+  "estado": "Replicada",
+  "notas": "Medido en la referencia: la tarjeta baja frenando ~0,35 s; los bloques aparecen cada ~0,1 s; al encogerse rebota (back.out) en 0,2 s; el anillo se dibuja en ~0,3 s. Respeta la zona de la cara: va bajo la cara (o es pantalla completa)."
+ },
+ {
+  "nombre": "escena_esfera-etiquetas-orbita_01",
+  "titulo": "Esfera con etiquetas alrededor",
+  "categoria": "escena",
+  "descripcion": "Escena completa: frase arriba con palabra en cursiva, una esfera con textura dentro de un anillo que brilla, y etiquetas que saltan alrededor una tras otra; destello en negativo y salida con barrido.",
+  "tipo": "pantalla completa",
+  "duracion_s": 3.6,
+  "estado": "Replicada",
+  "notas": "Medido en la referencia: etiquetas cada ~0,07 s con salto (back.out) y desenfoque; destello en negativo de 2 fotogramas; salida en barrido de ~0,2 s. Respeta la zona de la cara: va bajo la cara (o es pantalla completa)."
+ },
+ {
+  "nombre": "texto-cinetico_letra-a-letra-arco_01",
+  "titulo": "Palabra letra a letra con arco",
+  "categoria": "texto-cinetico",
+  "descripcion": "Palabras pequeñas entran una a una y la palabra grande se escribe letra a letra con desenfoque; sale deshaciéndose y entra la siguiente con un arco dibujado a mano y un subrayado.",
+  "tipo": "capa sobre video",
+  "duracion_s": 3.0,
+  "estado": "Replicada",
+  "notas": "Medido en la referencia: palabras pequeñas cada ~0,1 s; letras cada ~0,08 s (3 fotogramas de desenfoque cada una); salida en 0,13 s; arco dibujado en ~0,37 s. Respeta la zona de la cara: va bajo la cara (o es pantalla completa)."
+ }
+]

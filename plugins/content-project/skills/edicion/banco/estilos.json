@@ -1,0 +1,49 @@
+[
+ {
+  "nombre": "DLB oscuro",
+  "descripcion": "Marca DLB: amarillo sobre negro cálido.",
+  "vars": {
+   "--acento": "#F5C53A",
+   "--alerta": "#FF5A4E",
+   "--crema": "#F4EDE0",
+   "--negro": "#0D0B08",
+   "--detalle": "#9DB9DA",
+   "--texto": "#FFFFFF"
+  }
+ },
+ {
+  "nombre": "DLB claro",
+  "descripcion": "Marca DLB sobre crema.",
+  "vars": {
+   "--acento": "#F5C53A",
+   "--alerta": "#FF5A4E",
+   "--crema": "#F4EDE0",
+   "--negro": "#0D0B08",
+   "--detalle": "#9DB9DA",
+   "--fondo": "#F4EDE0",
+   "--tinta": "#0D0B08"
+  }
+ },
+ {
+  "nombre": "Azul frío",
+  "descripcion": "Ejemplo de estilo para otro cliente.",
+  "vars": {
+   "--acento": "#5AB8FF",
+   "--alerta": "#FF5A7A",
+   "--crema": "#EAF2FA",
+   "--negro": "#0A0F16",
+   "--detalle": "#B9C8DA"
+  }
+ },
+ {
+  "nombre": "Verde lima",
+  "descripcion": "Ejemplo de estilo enérgico.",
+  "vars": {
+   "--acento": "#C6F432",
+   "--alerta": "#FF6B4E",
+   "--crema": "#F1F4E8",
+   "--negro": "#0C0E08",
+   "--detalle": "#9AD3B8"
+  }
+ }
+]

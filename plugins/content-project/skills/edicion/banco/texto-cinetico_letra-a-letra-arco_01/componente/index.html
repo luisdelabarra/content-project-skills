@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Medido en la referencia: palabras pequeñas cada ~0,1 s; letras cada ~0,08 s (3 fotogramas de desenfoque cada una); salida en 0,13 s; arco dibujado en ~0,37 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son DLB. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+.fila { position:absolute; left:0; width:1080px; text-align:center; }
+.peq { top:1090px; font-size:42px; font-weight:600; } .peq span { display:inline-block; margin:0 6px; opacity:0; }
+.big { top:1140px; font-size:128px; font-weight:900; letter-spacing:-.01em; text-shadow:0 6px 24px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.6); } .big span { display:inline-block; opacity:0; }
+#b2 { color:var(--acento); }
+#flash { position:absolute; left:500px; top:1000px; width:80px; height:80px; background:var(--crema); opacity:0; }
+#arco, #sub { position:absolute; overflow:visible; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.0" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div id="flash"></div>
+  <div class="fila peq" id="s1"><span>Lo</span><span>que</span><span>te</span><span>hace</span><span>crecer:</span></div>
+  <div class="fila big" id="b1">CONSTANCIA</div>
+  <div class="fila peq" id="s2"><span>todos</span><span>los</span></div>
+  <div class="fila big" id="b2">DÍAS</div>
+  <svg id="arco" style="left:690px; top:1120px" width="120" height="150"><path id="ap" d="M10 20 C 80 10, 110 60, 90 130" fill="none" stroke="#F4EDE0" stroke-width="9" stroke-linecap="round"/></svg>
+  <svg id="sub" style="left:380px; top:1290px" width="140" height="30"><path id="sp" d="M5 15 Q 70 5 135 18" fill="none" stroke="#F4EDE0" stroke-width="8" stroke-linecap="round"/></svg>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+['#b1', '#b2'].forEach((id) => { const el = document.querySelector(id); el.innerHTML = [...el.textContent].map(c => '<span>' + c + '</span>').join(''); });
+tl.set('#flash', { opacity: 1 }, .03).to('#flash', { opacity: 0, scale: .2, duration: .12 }, .07);
+tl.fromTo('#s1 span', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .12, stagger: .1 }, .1);
+tl.fromTo('#b1 span', { opacity: 0, y: 14, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .1, stagger: .08 }, .4);
+// sale deshaciéndose (medido 0,13 s)
+tl.to('#s1', { opacity: 0, duration: .1 }, 1.45);
+tl.to('#b1 span', { opacity: 0, y: -10, filter: 'blur(12px)', duration: .13, stagger: .015 }, 1.5);
+tl.set('#s2,#b2', { y: -70 }, 0);
+tl.fromTo('#s2 span', { opacity: 0, y: 10, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .12, stagger: .1 }, 1.72);
+tl.fromTo('#b2 span', { opacity: 0, y: 14, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .1, stagger: .08 }, 1.85);
+[['#ap', 2.0, .37], ['#sp', 2.15, .25]].forEach(([id, t0, d]) => { const p = document.querySelector(id), L = p.getTotalLength();
+  p.style.strokeDasharray = L; tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: 'power2.out' }, t0); });
+tl.set(['#arco', '#sub'], { y: -70 }, 0);
+tl.to(['#s2', '#b2', '#arco', '#sub'], { opacity: 0, filter: 'blur(8px)', duration: .2 }, 2.8);
+tl.to({}, { duration: 3.0 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

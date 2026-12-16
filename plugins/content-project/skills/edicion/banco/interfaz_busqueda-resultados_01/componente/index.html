@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html><head>
+<script>window.BANCO_CORTE = { t0: 12.6, t1: 15.5 }; window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script><meta charset="utf-8">
+<style>
+html,body{margin:0;background:transparent;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"SF Pro Display",system-ui,-apple-system,sans-serif;color:#fff}
+.abs{position:absolute}
+.card{position:absolute;left:80px;width:850px;border-radius:32px;background:rgba(13,11,8,.74);border:2px solid rgba(245,197,58,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+#tag{left:80px;top:236px;height:52px;padding:0 24px 0 20px;border-radius:26px;background:rgba(13,11,8,.72);display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;white-space:nowrap}
+#tag i{width:12px;height:12px;border-radius:6px;background:var(--acento);display:block}
+#tag b{color:var(--acento);font-weight:700}
+#shade{left:0;top:0;width:1080px;height:1920px;background:none}
+/* regla de la skill: nunca oscurecer el vídeo; el texto se lee con sombra propia */
+body{text-shadow:0 2px 12px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.45)}
+.acc{color:var(--acento)}
+.mask{position:absolute;overflow:hidden;white-space:nowrap}
+.mask .in{position:relative;display:block}
+.wipe{position:absolute;left:0;top:0;width:100%;height:100%;transform:scaleX(0)}
+.tile{position:absolute;border-radius:24px;background:rgba(244,237,224,.08);overflow:hidden}
+.tile .k{position:absolute;left:28px;top:24px;font-size:26px;font-weight:600;color:rgba(255,255,255,.65);white-space:nowrap}
+.tile .v{position:absolute;left:28px;bottom:18px;font-size:76px;font-weight:800;letter-spacing:-2px;white-space:nowrap;transform-origin:0 100%}
+.row{position:absolute;left:40px;right:40px;height:76px;border-radius:18px;background:rgba(244,237,224,.07);display:flex;align-items:center;padding:0 24px;font-size:30px;font-weight:600;gap:16px;white-space:nowrap}
+.sk{height:14px;border-radius:7px;background:rgba(244,237,224,.14)}
+.lay{position:absolute;left:-310px;top:-130px;width:620px;height:260px;border-radius:30px;display:flex;align-items:flex-end;gap:18px;padding:0 0 22px 40px;box-sizing:border-box;font-size:44px;font-weight:800;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ic{position:absolute;bottom:0;border-radius:26%;background:#1E1A14;border:2px solid rgba(245,197,58,.3);display:flex;align-items:center;justify-content:center}
+.chip{position:absolute;top:0;width:92px;height:120px;border-radius:18px;background:rgba(244,237,224,.08);text-align:center;font-size:28px;font-weight:700;line-height:70px}
+.chip small{display:block;font-size:20px;line-height:20px;font-weight:700}
+.stk{position:absolute;left:110px;top:1210px;width:790px;height:230px;border-radius:32px;display:flex;align-items:center;gap:34px;padding-left:46px;box-sizing:border-box;box-shadow:0 24px 60px rgba(0,0,0,.45);transform-origin:50% 0}
+.stk .e{font-size:96px}
+.stk .t{font-size:68px;font-weight:800;letter-spacing:-1px}
+.stk .s{font-size:28px;font-weight:600;opacity:.7;margin-top:4px}
+.bub{position:absolute;max-width:420px;padding:18px 24px;border-radius:26px;font-size:30px;font-weight:600;line-height:1.25}
+</style></head>
+<body><div id="st">
+  <div id="shade" class="abs"></div>
+
+  <!-- S1 · 09 masked type -->
+  <div id="s1" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="m1" class="mask" style="left:90px;top:1100px;height:84px;width:max-content"><span class="in" style="font-size:64px;font-weight:800;letter-spacing:6px;color:var(--crema)">PERDIENDO</span><div class="wipe" style="background:var(--acento)"></div></div>
+    <div id="m2" class="mask" style="left:90px;top:1180px;height:206px;width:max-content"><span class="in" style="font-size:186px;line-height:206px;font-weight:900;letter-spacing:-6px;color:var(--acento)">10 HORAS</span><div class="wipe" style="background:var(--crema)"></div></div>
+    <div id="m3" class="mask" style="left:90px;top:1392px;height:72px;width:max-content"><span class="in" style="font-size:54px;font-weight:700;letter-spacing:2px">a la semana</span><div class="wipe" style="background:var(--acento)"></div></div>
+  </div>
+
+  <!-- S2 · 06 dashboard zoom -->
+  <div id="s2" class="card" style="top:1010px;height:520px">
+    <div class="abs" style="left:40px;top:30px;font-size:32px;font-weight:800">Tu semana editando</div>
+    <div class="abs" style="right:40px;top:36px;font-size:24px;font-weight:600;color:rgba(255,255,255,.5)">tú mismo</div>
+    <div id="t1" class="tile" style="left:40px;top:96px;width:375px;height:190px"><div class="k">Reels por semana</div><div class="v" id="t1v">0</div></div>
+    <div id="t2" class="tile" style="left:435px;top:96px;width:375px;height:190px"><div class="k">Minutos por reel</div><div class="v" id="t2v">0</div></div>
+    <div id="t3" class="tile" style="left:40px;top:306px;width:375px;height:190px"><div class="k">Minutos a la semana</div><div class="v" id="t3v">0</div></div>
+    <div id="t4" class="tile" style="left:435px;top:306px;width:375px;height:190px"><div class="k" id="t4k">Horas editando</div><div class="v acc" id="t4v">+10 h</div></div>
+  </div>
+
+  <!-- S3 · 11 text -> layout -->
+  <div id="s3card" class="card" style="top:1010px;height:520px"></div>
+  <div id="s3pill" class="abs" style="left:124px;top:1040px;height:44px;padding:0 20px;border-radius:22px;background:var(--acento);color:var(--negro);font-size:22px;font-weight:800;letter-spacing:2px;line-height:44px">TU SEMANA</div>
+  <div id="s3h" class="abs" style="left:124px;top:1100px;transform-origin:0 0;font-weight:900;font-size:170px;line-height:.98;letter-spacing:-5px;white-space:nowrap">
+    <div class="mask" style="position:relative;height:168px"><span class="in" id="s3w1">1 DÍA</span></div>
+    <div class="mask" style="position:relative;height:168px"><span class="in acc" id="s3w2">ENTERO</span></div>
+  </div>
+  <div id="s3days" class="abs" style="left:124px;top:1262px;width:780px;height:130px"></div>
+  <div id="s3cap" class="abs" style="left:124px;top:1420px;font-size:40px;font-weight:700">libre para <span class="acc">otra cosa</span></div>
+
+  <!-- S4 · 07 spring stack -->
+  <div id="s4" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="k1" class="stk" style="background:#1E1A14;border:2px solid rgba(245,197,58,.35)"><div class="e">🎥</div><div><div class="t">Grabar</div><div class="s">con tus 10 h libres</div></div></div>
+    <div id="k2" class="stk" style="background:#2A241B;border:2px solid rgba(245,197,58,.5)"><div class="e">💰</div><div><div class="t">Vender</div><div class="s">con tus 10 h libres</div></div></div>
+    <div id="k3" class="stk" style="background:var(--acento);color:var(--negro)"><div class="e">😴</div><div><div class="t">Dormir</div><div class="s">con tus 10 h libres</div></div></div>
+    <div id="k4" class="abs" style="left:0;width:1000px;top:1474px;text-align:center;font-size:40px;font-weight:700">…o <span class="acc">lo que quieras</span></div>
+  </div>
+
+  <!-- S5 · 02 search -> results -->
+  <div id="s5" class="card" style="top:1010px;height:520px">
+    <div class="abs" style="left:40px;top:26px;font-size:26px;font-weight:700;color:rgba(255,255,255,.6)">02:47 🌙</div>
+    <div class="abs" style="left:40px;top:72px;width:770px;height:92px;border-radius:46px;background:rgba(244,237,224,.1);border:2px solid rgba(244,237,224,.18)"></div>
+    <div class="abs" style="left:72px;top:96px;font-size:38px">🔍</div>
+    <div class="abs" style="left:136px;top:98px;font-size:34px;font-weight:600;white-space:nowrap"><span id="s5q"></span><span id="s5c" style="display:inline-block;width:3px;height:38px;background:var(--acento);vertical-align:-6px;margin-left:3px"></span></div>
+    <div id="r1" class="row" style="top:196px">▶️ Atajos para editar más rápido</div>
+    <div id="r2" class="row" style="top:290px">▶️ Plantillas de subtítulos</div>
+    <div id="r3" class="row" style="top:384px">▶️ Por qué tu reel se ve amateur</div>
+  </div>
+  <div id="s5x" class="abs" style="left:150px;top:1236px;padding:20px 34px;border-radius:24px;background:var(--alerta);color:#fff;font-size:46px;font-weight:800;white-space:nowrap;transform-origin:50% 50%">✕ Y no queda como quieres</div>
+
+  <!-- S6 · 13 perspective shift -->
+  <div id="s6" class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1800px;perspective-origin:500px 1130px">
+    <div id="s6sc" class="abs" style="left:500px;top:1130px;width:0;height:0;transform-style:preserve-3d">
+      <div class="lay" style="background:#1E1A14;border:2px solid rgba(245,197,58,.3)">🎵 Sonido y color</div>
+      <div class="lay" style="background:#2A241B;border:2px solid rgba(245,197,58,.4)">✨ Gráficos</div>
+      <div class="lay" style="background:#3A3225;border:2px solid rgba(245,197,58,.5)">💬 Subtítulos</div>
+      <div class="lay" style="background:var(--acento);color:var(--negro)">✂️ Corte</div>
+    </div>
+    <div id="s6t" class="abs" style="left:0;width:1000px;top:1486px;text-align:center;font-size:44px;font-weight:800">15 reels · listos en <span class="acc">2–3 días</span></div>
+  </div>
+
+  <!-- S7 · 08 magnetic dock -->
+  <div id="s7" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="abs" style="left:0;width:1000px;top:1140px;text-align:center;font-size:50px;font-weight:800">Todo esto <span class="acc">lo hago yo</span></div>
+    <div id="s7bar" class="abs" style="top:1330px;height:146px;border-radius:40px;background:rgba(13,11,8,.75);border:2px solid rgba(245,197,58,.3)"></div>
+    <div id="s7icons"></div>
+    <div id="s7tip" class="abs" style="top:0;height:52px;padding:0 20px;border-radius:14px;background:var(--crema);color:var(--negro);font-size:28px;font-weight:800;line-height:52px;white-space:nowrap;transform:translateX(-50%)"></div>
+  </div>
+
+  <!-- S8 · 03 card -> workspace -->
+  <div id="s8" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="w" class="abs" style="background:rgba(13,11,8,.88);border:2px solid rgba(245,197,58,.45);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden">
+      <div id="wsm" class="abs" style="left:0;top:0;width:420px;height:124px;display:flex;align-items:center;gap:20px;padding-left:26px;box-sizing:border-box;white-space:nowrap">
+        <div style="width:72px;height:72px;border-radius:36px;background:var(--acento);color:var(--negro);font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center">DLB</div>
+        <div><div style="font-size:38px;font-weight:800">💬 Escríbeme</div><div style="font-size:22px;font-weight:600;opacity:.6">Luis DLB · edición</div></div>
+      </div>
+      <div id="wlg" class="abs" style="left:0;top:0;width:850px;height:560px">
+        <div class="abs" style="left:0;top:0;width:250px;height:560px;background:rgba(244,237,224,.05);border-right:2px solid rgba(244,237,224,.08)">
+          <div class="abs" style="left:24px;top:26px;font-size:28px;font-weight:800">Mensajes</div>
+          <div class="abs" style="left:12px;top:84px;width:226px;height:84px;border-radius:18px;background:rgba(245,197,58,.16)"></div>
+          <div class="abs" style="left:26px;top:96px;width:58px;height:58px;border-radius:29px;background:var(--acento);color:var(--negro);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center">DLB</div>
+          <div class="abs" style="left:98px;top:104px;font-size:24px;font-weight:800">Luis DLB</div>
+          <div class="abs sk" style="left:98px;top:138px;width:110px"></div>
+          <div class="abs" style="left:26px;top:196px;width:58px;height:58px;border-radius:29px;background:rgba(244,237,224,.12)"></div>
+          <div class="abs sk" style="left:98px;top:206px;width:120px"></div><div class="abs sk" style="left:98px;top:234px;width:80px"></div>
+          <div class="abs" style="left:26px;top:286px;width:58px;height:58px;border-radius:29px;background:rgba(244,237,224,.12)"></div>
+          <div class="abs sk" style="left:98px;top:296px;width:100px"></div><div class="abs sk" style="left:98px;top:324px;width:130px"></div>
+        </div>
+        <div class="abs" style="left:250px;top:0;width:600px;height:96px;border-bottom:2px solid rgba(244,237,224,.08)">
+          <div class="abs" style="left:30px;top:20px;font-size:30px;font-weight:800">Luis DLB</div>
+          <div class="abs" style="left:30px;top:58px;font-size:20px;font-weight:600;color:#7BD88F">● activo ahora</div>
+        </div>
+        <div id="wm1" class="bub" style="right:30px;top:130px;background:var(--acento);color:var(--negro);border-bottom-right-radius:8px"></div>
+        <div id="wm2" class="bub" style="left:280px;top:300px;background:var(--crema);color:var(--negro);border-bottom-left-radius:8px">¡Conversamos! 👋</div>
+        <div class="abs" style="left:280px;top:470px;width:540px;height:62px;border-radius:31px;background:rgba(244,237,224,.08)"></div>
+      </div>
+    </div>
+    <svg id="cur" class="abs" width="66" height="76" viewBox="0 0 28 32" style="left:0;top:0"><path d="M3 2 L3 26 L9 20 L13 30 L17 28 L13 18 L22 18 Z" fill="#fff" stroke="var(--negro)" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- S9 · 12 image reveal -->
+  <div id="s9bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:var(--negro)"></div>
+  <div id="s9" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="s9ph" class="abs" style="left:200px;top:400px;width:600px;height:750px;border-radius:36px;background:var(--acento)"></div>
+    <div id="s9im" class="abs" style="left:200px;top:400px;width:600px;height:750px;border-radius:36px;overflow:hidden"><img src="still.jpg" id="s9img" style="width:600px;height:750px;display:block;transform-origin:50% 40%"></div>
+    <div id="s9n" class="abs" style="left:0;width:1000px;top:1196px;text-align:center;font-size:120px;font-weight:900;letter-spacing:-2px;color:var(--acento)">DLB</div>
+    <div id="s9l" class="abs" style="left:0;width:1000px;top:1340px;text-align:center;font-size:38px;font-weight:600;letter-spacing:7px;color:var(--crema)">EDICIÓN DE REELS</div>
+  </div>
+
+  <div id="tag" class="abs"><i></i><span>Pack Charlie Hills ·</span><b id="tagn"></b></div>
+</div>
+<script>
+const NOTAG = true;
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const ez = x => 1 - Math.pow(1 - cl(x), 3.6);
+const ezio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const vis = (t, a, b, fi = .35, fo = .25) => Math.min(ez(p(t, a, a + fi)), 1 - ezio(p(t, b - fo, b)));
+const st = (el, o) => Object.assign((typeof el === 'string' ? $(el) : el).style, o);
+const fmt = n => Math.round(n).toLocaleString('es');
+
+const SC = [
+  ['motion-effects · 09 masked type', 0, 3.02],
+  ['motion-effects · 06 dashboard zoom', 3.07, 7.55],
+  ['motion-effects · 11 text → layout', 7.55, 9.98],
+  ['motion-effects · 07 spring stack', 10.0, 12.6],
+  ['motion-effects · 02 search → results', 12.6, 15.5],
+  ['motion-effects · 13 perspective shift', 15.5, 18.45],
+  ['motion-effects · 08 magnetic dock', 18.45, 19.85],
+  ['motion-effects · 03 card → workspace', 19.88, 22.73],
+  ['motion-effects · 12 image reveal', 22.73, 24.6],
+];
+const DOCK = [['✂️', 'Cortes'], ['💬', 'Subtítulos'], ['✨', 'Gráficos'], ['🎵', 'Música'], ['🎨', 'Color'], ['📤', 'Entrega']];
+
+// revelado con máscara: barra que entra, texto que sube, barra que sale
+function maskLine(id, a, out) {
+  const m = $(id), w = m.querySelector('.wipe'), s = m.querySelector('.in'), t = window.__t;
+  const k1 = ezio(p(t, a, a + .22)), k2 = ezio(p(t, a + .22, a + .46));
+  st(w, { transformOrigin: k2 > 0 ? '100% 50%' : '0 50%', transform: `scaleX(${k2 > 0 ? 1 - k2 : k1})` });
+  const up = ez(p(t, a + .18, a + .5)), o = ezio(p(t, out, out + .2));
+  st(s, { transform: `translateY(${(1 - up) * 105 - o * 105}%)`, opacity: up > 0 ? 1 : 0 });
+}
+
+function build() {
+  const days = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'], dd = $('s3days');
+  days.forEach((d, i) => { const c = document.createElement('div'); c.className = 'chip'; c.style.left = (i * 108) + 'px'; c.innerHTML = d + (i == 2 ? '<small>libre</small>' : ''); dd.appendChild(c); });
+  const ic = $('s7icons');
+  DOCK.forEach(d => { const e = document.createElement('div'); e.className = 'ic'; e.innerHTML = `<span>${d[0]}</span>`; ic.appendChild(e); });
+}
+
+window.seek = function (t) {
+  window.__t = t;
+  let cur = SC.find(s => t >= s[1] && t < s[2]) || SC[SC.length - 1];
+  $('tagn').textContent = cur[0];
+  const tv = vis(t, cur[1], cur[2], .25, .18);
+  st('tag', { opacity: NOTAG ? 0 : tv, transform: `translateY(${(1 - tv) * -16}px)` });
+  st('shade', { opacity: Math.max(vis(t, 0, 3.02, .3, .2), vis(t, 3.07, 22.75, .3, .2)) });
+
+  // S1 · masked type
+  st('s1', { opacity: t < 3.05 ? 1 : 0 });
+  maskLine('m1', .82, 2.82); maskLine('m2', 1.72, 2.86); maskLine('m3', 2.4, 2.9);
+
+  // S2 · dashboard zoom
+  const v2 = vis(t, 3.1, 7.55, .35, .25);
+  st('s2', { opacity: v2, transform: `translateY(${(1 - ez(p(t, 3.1, 3.5))) * 60}px)` });
+  const tiles = [['t1', 3.5, 15, ''], ['t2', 4.6, 45, ''], ['t3', 5.55, 675, ''], ['t4', 6.55, 0, '']];
+  tiles.forEach(([id, a, n], i) => {
+    const k = ez(p(t, a, a + .35));
+    st(id, { opacity: k, transform: `translateY(${(1 - k) * 24}px)` });
+    if (i < 3) $(id + 'v').textContent = fmt(n * ezio(p(t, a, a + .55)));
+  });
+  const z = ezio(p(t, 6.85, 7.3));
+  tiles.slice(0, 3).forEach(([id]) => st(id, { filter: `blur(${6 * z}px)`, opacity: ez(p(t, tiles.find(x => x[0] == id)[1], tiles.find(x => x[0] == id)[1] + .35)) * (1 - .8 * z) }));
+  st('t4', { left: lerp(435, 40, z) + 'px', top: lerp(306, 96, z) + 'px', width: lerp(375, 770, z) + 'px', height: lerp(190, 400, z) + 'px', background: `rgba(245,197,58,${lerp(.12, .16, z)})`, border: `2px solid rgba(245,197,58,${z * .8})` });
+  st('t4v', { transform: `scale(${lerp(1, 2.6, z)})`, left: lerp(28, 44, z) + 'px', bottom: lerp(18, 40, z) + 'px' });
+  st('t4k', { fontSize: lerp(26, 34, z) + 'px' });
+
+  // S3 · text -> layout
+  const on3 = t >= 7.55 && t < 10.0, o3 = 1 - ezio(p(t, 9.75, 9.98));
+  const w1 = ez(p(t, 7.85, 8.2)), w2 = ez(p(t, 8.12, 8.45));
+  st('s3w1', { transform: `translateY(${(1 - w1) * 105}%)` }); st('s3w2', { transform: `translateY(${(1 - w2) * 105}%)` });
+  const L = ezio(p(t, 8.7, 9.15));
+  st('s3h', { opacity: on3 ? o3 : 0, transform: `translate(${lerp(-30, 0, L)}px,${lerp(-30, 0, L)}px) scale(${lerp(1, .44, L)})` });
+  st('s3card', { opacity: on3 ? Math.min(ez(p(t, 8.7, 9.0)), o3) : 0, transform: `scale(${lerp(.94, 1, ez(p(t, 8.7, 9.05)))})` });
+  const pl = ez(p(t, 8.95, 9.25));
+  st('s3pill', { opacity: on3 ? Math.min(pl, o3) : 0, transform: `translateY(${(1 - pl) * -14}px)` });
+  [...$('s3days').children].forEach((c, i) => { const k = ez(p(t, 9.0 + i * .04, 9.3 + i * .04)); st(c, { opacity: on3 ? k * o3 : 0, transform: `translateY(${(1 - k) * 30}px) scale(${i == 2 ? lerp(1, 1.08, ez(p(t, 9.35, 9.6))) : 1})`, background: i == 2 ? `rgba(245,197,58,${ez(p(t, 9.35, 9.6))})` : '', color: i == 2 && t > 9.45 ? BANCO_C('--negro') : '#fff' }); });
+  const cp = ez(p(t, 9.4, 9.7));
+  st('s3cap', { opacity: on3 ? cp * o3 : 0, transform: `translateY(${(1 - cp) * 16}px)` });
+
+  // S4 · spring stack
+  st('s4', { opacity: vis(t, 10.0, 12.6, .2, .25) });
+  const hit = [10.15, 10.8, 11.55];
+  ['k1', 'k2', 'k3'].forEach((id, i) => {
+    const a = ez(p(t, hit[i], hit[i] + .38));
+    let d = 0; for (let j = i + 1; j < 3; j++) d += ezio(p(t, hit[j], hit[j] + .38));
+    st(id, { opacity: a * (1 - .28 * d), transform: `translateY(${(1 - a) * 340 - d * 58}px) scale(${lerp(.92, 1, a) * (1 - .06 * d)})`, filter: `brightness(${1 - .25 * d})` });
+  });
+  const k4 = ez(p(t, 12.05, 12.35));
+  st('k4', { opacity: k4, transform: `translateY(${(1 - k4) * 14}px)` });
+
+  // S5 · search -> results
+  const v5 = vis(t, 12.62, 15.5, .3, .22);
+  st('s5', { opacity: v5, transform: `translateY(${(1 - ez(p(t, 12.62, 12.95))) * 60}px)` });
+  const q = 'cómo editar reels más rápido', n = Math.round([...q].length * p(t, 12.85, 13.95));
+  $('s5q').textContent = [...q].slice(0, n).join('');
+  st('s5c', { opacity: (t < 14.0 && Math.floor(t * 3) % 2 == 0) || (t > 12.85 && t < 13.95) ? 1 : 0 });
+  ['r1', 'r2', 'r3'].forEach((id, i) => { const k = ez(p(t, 14.05 + i * .1, 14.4 + i * .1)); const x = ezio(p(t, 15.0, 15.2)); st(id, { opacity: k * (1 - .6 * x), transform: `translateY(${(1 - k) * 30}px)`, filter: `grayscale(${x})` }); });
+  const sx = p(t, 15.0, 15.14);
+  st('s5x', { opacity: sx > 0 ? 1 - ezio(p(t, 15.3, 15.5)) : 0, transform: `rotate(-4deg) scale(${lerp(1.5, 1, ez(sx))})` });
+
+  // S6 · perspective shift
+  const v6 = vis(t, 15.55, 18.45, .3, .25);
+  st('s6', { opacity: v6 });
+  const sh = ezio(p(t, 16.0, 16.85));
+  st('s6sc', { transform: `translateY(${lerp(40, 0, ez(p(t, 15.55, 15.9)))}px) rotateX(${lerp(0, 56, sh)}deg) rotateZ(${lerp(0, -32, sh)}deg)` });
+  [...$('s6sc').children].forEach((el, i) => { st(el, { transform: `translateZ(${(i - 1.5) * 145 * sh}px)`, opacity: i == 3 ? 1 : sh }); });
+  const s6t = ez(p(t, 17.7, 18.05));
+  st('s6t', { opacity: s6t, transform: `translateY(${(1 - s6t) * 16}px)` });
+
+  // S7 · magnetic dock
+  const v7 = vis(t, 18.45, 19.88, .2, .2);
+  st('s7', { opacity: v7, transform: `translateY(${(1 - ez(p(t, 18.45, 18.75))) * 40}px)` });
+  const base = 104, gap = 18, n7 = DOCK.length, W0 = n7 * base + (n7 - 1) * gap, x0 = 500 - W0 / 2;
+  const px = lerp(x0 - 60, x0 + W0 + 60, ezio(p(t, 18.6, 19.75)));
+  const sizes = DOCK.map((_, i) => { const c = x0 + i * (base + gap) + base / 2, d = (px - c) / 150; return base * (1 + .62 * Math.exp(-d * d)); });
+  const Wt = sizes.reduce((a, b) => a + b, 0) + (n7 - 1) * gap; let x = 500 - Wt / 2, best = 0;
+  [...$('s7icons').children].forEach((el, i) => {
+    st(el, { left: x + 'px', top: (1462 - sizes[i]) + 'px', width: sizes[i] + 'px', height: sizes[i] + 'px', fontSize: sizes[i] * .5 + 'px', bottom: 'auto' });
+    if (sizes[i] > sizes[best]) best = i;
+    el.__c = x + sizes[i] / 2; x += sizes[i] + gap;
+  });
+  st('s7bar', { left: (500 - Wt / 2 - 22) + 'px', width: (Wt + 44) + 'px' });
+  const ics = $('s7icons').children;
+  $('s7tip').textContent = DOCK[best][1];
+  st('s7tip', { left: ics[best].__c + 'px', top: (1462 - sizes[best] - 70) + 'px', opacity: ez(p(t, 18.7, 18.9)) * (sizes[best] > base * 1.3 ? 1 : 0) });
+
+  // S8 · card -> workspace
+  st('s8', { opacity: vis(t, 19.9, 22.8, .3, .1) });
+  const A = [290, 1250, 420, 124], B = [80, 970, 850, 560];
+  const m = ezio(p(t, 21.0, 21.45)), press = Math.sin(Math.PI * p(t, 20.82, 21.0)), bi = ez(p(t, 19.95, 20.3));
+  st('w', { left: lerp(A[0], B[0], m) + 'px', top: lerp(A[1], B[1], m) + 'px', width: lerp(A[2], B[2], m) + 'px', height: lerp(A[3], B[3], m) + 'px', borderRadius: lerp(62, 32, m) + 'px', transform: `scale(${lerp(.85, 1, bi) * (1 - press * .05)})`, opacity: bi });
+  st('wsm', { opacity: 1 - ez(p(t, 21.0, 21.2)) });
+  st('wlg', { opacity: ez(p(t, 21.25, 21.5)) });
+  const msg = 'Quiero recuperar mis horas 🙌', nm = Math.round([...msg].length * p(t, 21.5, 22.05));
+  $('wm1').textContent = [...msg].slice(0, nm).join(''); st('wm1', { opacity: nm > 0 ? 1 : 0 });
+  const r2 = ez(p(t, 22.15, 22.4));
+  st('wm2', { opacity: r2, transform: `translateY(${(1 - r2) * 20}px)` });
+  const cu = ezio(p(t, 20.3, 20.82)), cOut = ez(p(t, 21.05, 21.35));
+  st('cur', { left: lerp(780, A[0] + 300, cu) + 'px', top: (lerp(1560, A[1] + 62, cu) + cOut * 200) + 'px', opacity: ez(p(t, 20.25, 20.4)) * (1 - cOut), transform: `scale(${1 - press * .15})` });
+
+  // S9 · image reveal
+  st('s9bg', { opacity: ez(p(t, 22.62, 22.85)) });
+  st('s9', { opacity: t >= 22.7 ? 1 : 0 });
+  const ph = ezio(p(t, 22.78, 23.15)), im = ezio(p(t, 23.15, 23.65));
+  st('s9ph', { clipPath: `inset(${(1 - ph) * 100}% 0 0 0 round 36px)` });
+  st('s9im', { clipPath: `inset(0 ${(1 - im) * 100}% 0 0 round 36px)` });
+  st('s9img', { transform: `scale(${lerp(1.12, 1, ez(p(t, 23.15, 24.4)))})` });
+  const nn = ez(p(t, 23.6, 23.95)), ll = ez(p(t, 23.85, 24.2));
+  st('s9n', { opacity: nn, transform: `translateY(${(1 - nn) * 24}px)` });
+  st('s9l', { opacity: ll, transform: `translateY(${(1 - ll) * 14}px)` });
+};
+
+(async () => {
+  await document.fonts.load('900 170px "SF Pro Display"'); await document.fonts.ready;
+  await new Promise(r => { const i = $('s9img'); i.complete ? r() : (i.onload = r, i.onerror = r); });
+  build(); window.seek(0); window.__ready = true;
+  if (false) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % 24.6); requestAnimationFrame(loop); }; loop(); }
+})();
+</script></body></html>

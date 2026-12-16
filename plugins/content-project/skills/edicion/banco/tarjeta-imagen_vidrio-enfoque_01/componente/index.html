@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html><head>
+<script>window.BANCO_CORTE = { t0: 7.55, t1: 9.98 }; window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(anton-400.woff2) format('woff2')}
+html,body{margin:0;background:transparent;overflow:hidden}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"SF Pro Display",system-ui,-apple-system,sans-serif;color:#fff}
+.abs{position:absolute}
+.card{position:absolute;left:80px;width:850px;border-radius:32px;background:rgba(13,11,8,.72);border:2px solid rgba(245,197,58,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+#tag{left:80px;top:236px;height:52px;padding:0 24px 0 20px;border-radius:26px;background:rgba(13,11,8,.72);display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+#tag i{width:12px;height:12px;border-radius:6px;background:var(--acento);display:block}
+#tag b{color:var(--acento);font-weight:700}
+#shade{left:0;top:0;width:1080px;height:1920px;background:none}
+/* regla de la skill: nunca oscurecer el vídeo; el texto se lee con sombra propia */
+body{text-shadow:0 2px 12px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.45)}
+canvas{position:absolute;left:0;top:0}
+.lbl{font-weight:700}
+.acc{color:var(--acento)}
+.bar{position:absolute;bottom:0;background:var(--acento);border-radius:8px 8px 0 0}
+.col{position:absolute;top:110px;width:96px;height:250px;border-radius:16px;background:rgba(244,237,224,.08)}
+.col .d{position:absolute;top:-52px;width:100%;text-align:center;font-size:26px;font-weight:600;color:rgba(255,255,255,.7)}
+.col .h{position:absolute;left:10px;right:10px;height:18px;border-radius:6px;background:rgba(157,185,218,.55)}
+.pill{position:absolute;height:104px;border-radius:52px;background:rgba(13,11,8,.8);border:2px solid rgba(245,197,58,.35);display:flex;align-items:center;gap:16px;padding:0 32px;font-size:40px;font-weight:700;white-space:nowrap}
+.row{position:absolute;left:44px;right:44px;height:84px;border-radius:20px;background:rgba(244,237,224,.07);display:flex;align-items:center;padding:0 26px;font-size:36px;font-weight:600;gap:18px;white-space:nowrap}
+.row b{margin-left:auto;font-weight:800}
+.bub{position:absolute;max-width:520px;padding:20px 26px;border-radius:30px;font-size:32px;font-weight:600;line-height:1.25}
+</style></head>
+<body><div id="st">
+  <div id="shade" class="abs"></div>
+  <canvas id="pc" width="1080" height="1920"></canvas>
+
+  <!-- S2 chart -->
+  <div id="s2" class="card" style="top:1030px;height:500px">
+    <div class="abs lbl" style="left:44px;top:36px;font-size:38px"><span id="s2n">0</span> reels <span style="color:rgba(255,255,255,.55)">×</span> <span class="acc">45 min</span></div>
+    <div class="abs" style="right:44px;top:40px;font-size:32px;font-weight:600;color:rgba(255,255,255,.7)" id="s2tot">0 min</div>
+    <div id="s2bars" class="abs" style="left:44px;top:120px;width:762px;height:330px"></div>
+    <div id="s2big" class="abs lbl" style="left:0;width:850px;top:190px;text-align:center;font-size:150px;font-weight:800;color:var(--negro);letter-spacing:-3px">+10 h</div>
+    <div id="s2sub" class="abs" style="left:0;width:850px;top:380px;text-align:center;font-size:32px;font-weight:700;color:var(--negro)">675 min a la semana</div>
+  </div>
+
+  <!-- S3 glass focus -->
+  <div id="s3" class="card" style="top:1030px;height:500px">
+    <div id="s3cols" class="abs" style="left:44px;top:20px;width:762px;height:400px"></div>
+    <div id="s3lens" class="abs" style="top:110px;width:112px;height:262px;border-radius:20px;border:3px solid var(--acento);box-shadow:0 0 0 2000px rgba(13,11,8,.0)"></div>
+    <div id="s3t" class="abs lbl" style="left:0;width:850px;top:404px;text-align:center;font-size:46px">= 1 día <span class="acc">entero</span> de trabajo</div>
+  </div>
+
+  <!-- S4 flowing paths -->
+  <div id="s4" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <svg width="1080" height="1920" class="abs" style="left:0;top:0">
+      <g id="s4paths" fill="none" stroke="var(--acento)" stroke-width="5" stroke-linecap="round"></g>
+      <g id="s4dots" fill="var(--acento)"></g>
+    </svg>
+    <div id="s4src" class="abs" style="left:96px;top:1196px;width:190px;height:190px;border-radius:95px;background:var(--acento);color:var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:64px;line-height:1">10 h<span style="font-size:24px;font-weight:700;margin-top:8px">libres</span></div>
+    <div id="s4a" class="pill" style="left:560px;top:1060px">🎥 Grabar</div>
+    <div id="s4b" class="pill" style="left:560px;top:1239px">💰 Vender</div>
+    <div id="s4c" class="pill" style="left:560px;top:1418px">😴 Dormir</div>
+  </div>
+
+  <!-- S5 vox collage -->
+  <div id="s5" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <svg width="1080" height="1920" class="abs" style="left:0;top:0">
+      <defs>
+        <pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.6" fill="var(--negro)" fill-opacity=".13"/></pattern>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .05 0 0 0 0 .04 0 0 0 0 .03 0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+        <mask id="win"><rect width="1080" height="1920" fill="#fff"/><polygon id="s5hole" fill="#000"/></mask>
+      </defs>
+      <g id="s5paper" mask="url(#win)">
+        <rect width="1080" height="1920" fill="var(--crema)"/>
+        <rect width="1080" height="1920" fill="url(#ht)"/>
+        <rect width="1080" height="1920" fill="var(--crema)" filter="url(#grain)"/>
+      </g>
+      <polygon id="s5edge" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+    </svg>
+    <div id="s5card" class="abs" style="left:96px;top:1262px;width:560px;height:250px;background:var(--negro);transform-origin:30% 50%">
+      <div class="abs" style="left:34px;top:18px;font-family:Anton;font-size:180px;line-height:1;color:var(--crema);letter-spacing:2px">02:47</div>
+      <div class="abs" style="left:470px;top:28px;font-size:60px">🌙</div>
+    </div>
+    <div id="s5lab" class="abs" style="left:110px;top:1176px;font-family:Anton;font-size:44px;color:var(--negro);letter-spacing:1px">EDITANDO DE NOCHE · CANSADO</div>
+    <div id="s5stamp" class="abs" style="left:420px;top:1420px;padding:14px 26px;border:7px solid var(--alerta);color:var(--alerta);font-family:Anton;font-size:64px;line-height:1.02;text-align:center;transform-origin:50% 50%">NO QUEDA<br>COMO QUIERES</div>
+  </div>
+
+  <!-- S6 tabs -->
+  <div id="s6" class="card" style="top:1010px;height:520px">
+    <div class="abs" style="left:44px;top:36px;width:762px;height:84px;border-radius:42px;background:rgba(244,237,224,.08)"></div>
+    <div id="s6ind" class="abs" style="top:42px;width:375px;height:72px;border-radius:36px;background:var(--acento)"></div>
+    <div id="s6t1" class="abs lbl" style="left:50px;top:42px;width:375px;height:72px;line-height:72px;text-align:center;font-size:34px">Editando tú</div>
+    <div id="s6t2" class="abs lbl" style="left:425px;top:42px;width:375px;height:72px;line-height:72px;text-align:center;font-size:34px">Con DLB</div>
+    <div id="s6p1" class="abs" style="left:0;top:150px;width:850px;height:340px">
+      <div class="row" style="top:0">🎬 15 reels<b>/semana</b></div>
+      <div class="row" style="top:104px">⏱ Tu tiempo<b style="color:var(--alerta)">10 h</b></div>
+      <div class="row" style="top:208px">🌙 Cuándo<b>de noche</b></div>
+    </div>
+    <div id="s6p2" class="abs" style="left:0;top:150px;width:850px;height:340px">
+      <div class="row" style="top:0">🎬 15 reels<b>/semana</b></div>
+      <div class="row" style="top:104px">📅 Listos en<b class="acc">2–3 días</b></div>
+      <div class="row" style="top:208px">☕️ Tu tiempo<b class="acc">0 h</b></div>
+    </div>
+  </div>
+
+  <!-- S7 elastic type -->
+  <div id="s7" class="abs" style="left:0;top:1080px;width:1080px;height:440px">
+    <div id="s7a" class="abs" style="left:0;width:950px;top:0;text-align:center;font-size:96px;font-weight:800;letter-spacing:-1px;white-space:nowrap"></div>
+    <div id="s7b" class="abs" style="left:0;width:950px;top:120px;text-align:center;font-size:160px;font-weight:900;letter-spacing:-4px;line-height:1;white-space:nowrap"></div>
+  </div>
+
+  <!-- S8 button -> chat -->
+  <div id="s8" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+    <div id="s8ghost" class="abs" style="border:3px dashed rgba(245,197,58,.5);border-radius:60px"></div>
+    <div id="s8box" class="abs" style="background:var(--acento);overflow:hidden">
+      <div id="s8btn" class="abs" style="left:0;top:0;width:100%;height:120px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:48px;font-weight:800;color:var(--negro);white-space:nowrap">✉️ Escríbeme</div>
+      <div id="s8chat" class="abs" style="left:0;top:0;width:850px;height:470px">
+        <div class="abs" style="left:0;top:0;width:850px;height:100px;background:rgba(13,11,8,.06);display:flex;align-items:center;gap:18px;padding-left:34px;box-sizing:border-box">
+          <div style="width:60px;height:60px;border-radius:30px;background:var(--negro);color:var(--acento);font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center">DLB</div>
+          <div style="color:var(--negro);font-size:32px;font-weight:800">Luis DLB<div style="font-size:22px;font-weight:600;opacity:.6">activo ahora</div></div>
+        </div>
+        <div id="s8m1" class="bub" style="right:34px;top:136px;background:var(--negro);color:#fff;border-bottom-right-radius:8px"></div>
+        <div id="s8m2" class="bub" style="left:34px;top:300px;background:#fff;color:var(--negro);border-bottom-left-radius:8px">¡Conversamos! 👋</div>
+      </div>
+    </div>
+    <svg id="s8cur" class="abs" width="70" height="80" viewBox="0 0 28 32" style="left:0;top:0"><path d="M3 2 L3 26 L9 20 L13 30 L17 28 L13 18 L22 18 Z" fill="#fff" stroke="var(--negro)" stroke-width="2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- S9 outro -->
+  <div id="s9bg" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:var(--negro)"></div>
+  <canvas id="pc2" width="1080" height="1920"></canvas>
+  <div id="s9line" class="abs" style="left:340px;top:1060px;height:5px;background:var(--acento);border-radius:3px"></div>
+  <div id="s9lab" class="abs" style="left:0;width:1080px;top:1100px;text-align:center;font-size:40px;font-weight:600;letter-spacing:6px;color:var(--crema)">EDICIÓN DE REELS</div>
+
+  <!-- S1 label -->
+  <div id="s1line" class="abs" style="left:300px;top:1420px;height:5px;background:var(--acento);border-radius:3px"></div>
+  <div id="s1lab" class="abs" style="left:0;width:1080px;top:1446px;text-align:center;font-size:48px;font-weight:700">perdidas <span class="acc">a la semana</span></div>
+
+  <div id="tag" class="abs"><i></i><span>Pack Charlie Hills ·</span><b id="tagn"></b></div>
+</div>
+<script>
+const NOTAG = true;
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const ez = x => 1 - Math.pow(1 - cl(x), 3.6);           // aprox. cubic-bezier(0.2,0,0,1)
+const ezio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+// aparece en [a, a+fi], se va en [b-fo, b]
+const vis = (t, a, b, fi = .35, fo = .25) => Math.min(ez(p(t, a, a + fi)), 1 - ezio(p(t, b - fo, b)));
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const SC = [
+  ['milestone-reveal', 0, 3.02],
+  ['animated-chart · chart morph', 3.07, 7.55],
+  ['motion-effects · 14 glass focus', 7.55, 9.98],
+  ['motion-effects · 15 flowing paths', 10.0, 12.6],
+  ['vox-explainer', 12.6, 15.5],
+  ['motion-effects · 04 tabs → panels', 15.5, 18.45],
+  ['motion-effects · 10 elastic type', 18.45, 19.85],
+  ['motion-effects · 01 button → chat', 19.88, 22.73],
+  ['motion-effects · 16 particle logo', 22.73, 24.6],
+];
+
+// ---------- partículas ----------
+function sample(text, font, cx, cy, n, gap) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, cx, cy);
+  const d = g.getImageData(0, 0, 1080, 1920).data, pts = [];
+  for (let y = 0; y < 1920; y += gap) for (let x = 0; x < 1080; x += gap) if (d[(y * 1080 + x) * 4 + 3] > 128) pts.push([x, y]);
+  const out = []; for (let i = 0; i < n; i++) out.push(pts[Math.floor(rnd() * pts.length)]);
+  return out;
+}
+function makeSet(text, font, cy, nOn, nOff, y0, y1) {
+  const tg = sample(text, font, 475, cy, nOn, 4);
+  const P = [];
+  for (let i = 0; i < nOn + nOff; i++) P.push({
+    x0: rnd() * 1080, y0: lerp(y0, y1, rnd()), ph: rnd() * 6.28, sp: .4 + rnd() * .8,
+    tx: i < nOn ? tg[i][0] + (rnd() - .5) * 2 : null, ty: i < nOn ? tg[i][1] + (rnd() - .5) * 2 : null,
+    d: rnd() * .5, a: .35 + rnd() * .65, s: i < nOn ? 3.2 : 1.2 + rnd() * 1.6, on: i < nOn
+  });
+  return P;
+}
+let P1, P2;
+function drawP(ctx, P, t, gA, gB, outA, outB, alpha, col) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  if (alpha <= 0) return;
+  for (const q of P) {
+    const dx = q.x0 + Math.sin(t * q.sp + q.ph) * 14, dy = q.y0 + Math.cos(t * q.sp * .8 + q.ph) * 10;
+    let x = dx, y = dy, a = q.a * .55;
+    if (q.on) {
+      const k = ezio(p(t, gA + q.d * (gB - gA) * .45, gB - (.5 - q.d) * (gB - gA) * .2));
+      const o = ez(p(t, outA + q.d * .2, outB));
+      const sx = q.tx + Math.sin(t * 3 + q.ph) * .8, sy = q.ty + Math.cos(t * 3 + q.ph) * .8;
+      x = lerp(dx, sx, k); y = lerp(dy, sy, k);
+      x = lerp(x, x + (q.x0 - 540) * .6, o); y = lerp(y, y - 220 - q.d * 300, o);
+      a = lerp(q.a * .55, .97, k) * (1 - o);
+    } else { a *= (1 - ez(p(t, outA, outB))) * (.6 + .4 * Math.sin(t * 4 + q.ph * 3)); }
+    ctx.globalAlpha = a * alpha; ctx.fillStyle = q.on ? col : BANCO_C('--crema');
+    ctx.fillRect(x - q.s / 2, y - q.s / 2, q.s, q.s);
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ---------- construir DOM ----------
+function build() {
+  const bars = $('s2bars');
+  for (let i = 0; i < 15; i++) { const b = document.createElement('div'); b.className = 'bar'; bars.appendChild(b); }
+  const cols = $('s3cols'), days = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+  days.forEach((d, i) => {
+    const c = document.createElement('div'); c.className = 'col'; c.style.left = (i * 111) + 'px';
+    c.innerHTML = `<div class="d">${d}</div>` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => `<div class="h" style="top:${14 + k * 26}px;opacity:${i == 2 ? 1 : (k % 3 == 1 ? .25 : .5 + .3 * ((i + k) % 2))};background:${i == 2 ? BANCO_C('--acento') : ''}"></div>`).join('');
+    cols.appendChild(c);
+  });
+  const src = [286, 1291], ends = [[560, 1112], [560, 1291], [560, 1470]], gp = $('s4paths'), gd = $('s4dots');
+  ends.forEach(e => {
+    const pa = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pa.setAttribute('d', `M${src[0]} ${src[1]} C ${src[0] + 150} ${src[1]}, ${e[0] - 150} ${e[1]}, ${e[0]} ${e[1]}`);
+    gp.appendChild(pa);
+    for (let k = 0; k < 3; k++) { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 8); gd.appendChild(c); }
+  });
+  // agujero rasgado del collage
+  seed = 99; const pts = [], L = 110, R = 970, T = 260, B = 1150;
+  for (let x = L; x <= R; x += 30) pts.push([x, T + (rnd() - .5) * 26]);
+  for (let y = T; y <= B; y += 30) pts.push([R + (rnd() - .5) * 26, y]);
+  for (let x = R; x >= L; x -= 30) pts.push([x, B + (rnd() - .5) * 26]);
+  for (let y = B; y >= T; y -= 30) pts.push([L + (rnd() - .5) * 26, y]);
+  const s = pts.map(q => q.join(',')).join(' ');
+  $('s5hole').setAttribute('points', s); $('s5edge').setAttribute('points', s);
+  const mk = (el, txt, cls) => el.innerHTML = [...txt].map(ch => `<span style="display:inline-block;${cls || ''}">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+  mk($('s7a'), 'Y TÚ NO MUEVES');
+  $('s7b').innerHTML = [...'NI UN '].map(ch => `<span style="display:inline-block">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('') + [...'DEDO'].map(ch => `<span style="display:inline-block;color:var(--acento)">${ch}</span>`).join('');
+  [...document.querySelectorAll('#s7b span,#s7a span')].forEach(sp => sp.style.transformOrigin = '50% 100%');
+}
+
+// ---------- el reloj ----------
+window.seek = function (t) {
+  const st = (el, o) => Object.assign((typeof el === 'string' ? $(el) : el).style, o);
+  // etiqueta de skill
+  let cur = SC.find(s => t >= s[1] && t < s[2]) || SC[SC.length - 1];
+  $('tagn').textContent = cur[0];
+  const tv = vis(t, cur[1], cur[2], .25, .18);
+  st('tag', { opacity: NOTAG ? 0 : tv, transform: `translateY(${(1 - tv) * -16}px)` });
+
+  // sombra inferior para leer las tarjetas
+  const shade = Math.max(vis(t, 0, 3.02, .3, .2), vis(t, 3.07, 12.6, .3, .25), vis(t, 15.5, 22.73, .3, .2));
+  st('shade', { opacity: shade });
+
+  // S1 · milestone reveal "10 h"
+  const a1 = vis(t, 0, 3.02, .25, .15);
+  drawP($('pc').getContext('2d'), P1, t, .15, 1.95, 2.8, 3.05, a1, BANCO_C('--acento'));
+  const l1 = ez(p(t, 2.0, 2.5)) * (1 - ez(p(t, 2.8, 3.0)));
+  st('s1line', { width: (480 * l1) + 'px', left: (475 - 240) + 'px', opacity: l1 > 0 ? 1 : 0 });
+  const lb = ez(p(t, 2.35, 2.75)) * (1 - ez(p(t, 2.82, 3.0)));
+  st('s1lab', { opacity: lb, transform: `translateY(${(1 - ez(p(t, 2.35, 2.75))) * 14}px)`, width: '950px' });
+
+  // S2 · chart
+  const v2 = vis(t, 3.1, 7.55, .35, .25);
+  st('s2', { opacity: v2, transform: `translateY(${(1 - ez(p(t, 3.1, 3.5))) * 60}px) scale(${lerp(.96, 1, ez(p(t, 3.1, 3.5)))})` });
+  const bars = $('s2bars').children; let shown = 0;
+  const mo = ezio(p(t, 6.0, 6.55));         // morph: 15 barras -> un bloque
+  for (let i = 0; i < 15; i++) {
+    const ap = ez(p(t, 3.55 + i * .07, 3.85 + i * .07)); if (ap > .5) shown++;
+    const hg = ez(p(t, 4.55 + i * .03, 5.05 + i * .03));
+    const h = lerp(lerp(20, 140, ap), 300, hg);
+    const x0 = i * 51.5, w0 = 40;
+    st(bars[i], { left: lerp(x0, 0, mo) + 'px', width: lerp(w0, 762, mo) + 'px', height: (ap > 0 ? lerp(h, 330, mo) : 0) + 'px', opacity: ap, borderRadius: lerp(8, 24, mo) + 'px' });
+  }
+  $('s2n').textContent = shown;
+  $('s2tot').textContent = (shown * 45) + ' min';
+  $('s2tot').style.opacity = 1 - mo;
+  const bg = ez(p(t, 6.5, 6.95));
+  st('s2big', { opacity: bg, transform: `translateY(${(1 - bg) * 30}px) scale(${lerp(.9, 1, bg)})` });
+  st('s2sub', { opacity: ez(p(t, 6.85, 7.2)) });
+
+  // S3 · glass focus
+  const v3 = vis(t, 7.58, 9.98, .35, .25);
+  st('s3', { opacity: v3, transform: `translateY(${(1 - ez(p(t, 7.58, 7.95))) * 60}px)` });
+  const f3 = ezio(p(t, 7.95, 8.45));
+  [...$('s3cols').children].forEach((c, i) => {
+    if (i == 2) st(c, { filter: 'none', transform: `translateY(${-14 * f3}px) scale(${1 + .08 * f3})`, background: `rgba(245,197,58,${.14 * f3})` });
+    else st(c, { filter: `blur(${5 * f3}px)`, opacity: 1 - .55 * f3 });
+  });
+  st('s3lens', { left: (44 + 2 * 111 - 8) + 'px', opacity: f3, transform: `translateY(${-14 * f3}px) scale(${lerp(1.25, 1.08, f3)})` });
+  const t3 = ez(p(t, 8.1, 8.5));
+  st('s3t', { opacity: t3, transform: `translateY(${(1 - t3) * 16}px)` });
+
+  // S4 · flowing paths
+  const v4 = vis(t, 10.0, 12.6, .3, .25);
+  st('s4', { opacity: v4 });
+  const sp = ez(p(t, 10.0, 10.35));
+  st('s4src', { transform: `scale(${lerp(.6, 1, sp)})` });
+  const hit = [10.3, 10.85, 11.62];
+  const paths = $('s4paths').children, dots = $('s4dots').children;
+  ['s4a', 's4b', 's4c'].forEach((id, i) => {
+    const dr = ezio(p(t, hit[i] - .3, hit[i] + .05));
+    const pa = paths[i], L = pa.getTotalLength();
+    pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L * (1 - dr);
+    const pin = ez(p(t, hit[i], hit[i] + .35));
+    st(id, { opacity: pin, transform: `translateX(${(1 - pin) * 40}px) scale(${lerp(.9, 1, pin)})`, borderColor: `rgba(245,197,58,${.35 + .65 * pin})` });
+    for (let k = 0; k < 3; k++) {
+      const u = ((t - hit[i]) * .7 + k / 3) % 1, on = t > hit[i] + .05;
+      const pt = pa.getPointAtLength(L * (u < 0 ? 0 : u));
+      dots[i * 3 + k].setAttribute('cx', pt.x); dots[i * 3 + k].setAttribute('cy', pt.y);
+      dots[i * 3 + k].setAttribute('opacity', on ? Math.sin(Math.PI * u) : 0);
+    }
+  });
+
+  // S5 · vox collage (movimiento "a dos": 15 fps)
+  const t5 = Math.floor(t * 15) / 15;
+  const in5 = ez(p(t5, 12.6, 12.95)), out5 = ezio(p(t5, 15.3, 15.55));
+  st('s5', { opacity: (t >= 12.6 && t < 15.55) ? 1 : 0, transform: `translateY(${(1 - in5) * 1920 + out5 * -1920}px)` });
+  const c5 = ez(p(t5, 12.9, 13.25));
+  st('s5card', { transform: `rotate(${lerp(-12, -4, c5)}deg) translateY(${(1 - c5) * 200}px)`, opacity: c5 });
+  st('s5lab', { opacity: ez(p(t5, 13.55, 13.8)), transform: `rotate(-2deg) translateX(${(1 - ez(p(t5, 13.55, 13.85))) * -60}px)` });
+  const s5 = p(t5, 15.0, 15.14);
+  st('s5stamp', { opacity: s5 > 0 ? 1 : 0, transform: `rotate(-8deg) scale(${lerp(1.5, 1, ez(s5))})` });
+
+  // S6 · tabs -> panels
+  const v6 = vis(t, 15.55, 18.45, .35, .25);
+  st('s6', { opacity: v6, transform: `translateY(${(1 - ez(p(t, 15.55, 15.9))) * 60}px)` });
+  const sw = ezio(p(t, 16.05, 16.5));
+  st('s6ind', { left: lerp(50, 425, sw) + 'px' });
+  st('s6t1', { color: sw < .5 ? BANCO_C('--negro') : '#fff' }); st('s6t2', { color: sw >= .5 ? BANCO_C('--negro') : '#fff' });
+  [...$('s6p1').children].forEach((r, i) => { const k = ezio(p(t, 16.05 + i * .06, 16.45 + i * .06)); const a = ez(p(t, 15.7 + i * .12, 16.0 + i * .12)); st(r, { transform: `translateX(${-k * 900 + (1 - a) * 40}px)`, opacity: a * (1 - k) }); });
+  const rowT = [16.3, 17.75, 18.05];
+  [...$('s6p2').children].forEach((r, i) => { const k = ez(p(t, rowT[i], rowT[i] + .35)); st(r, { transform: `translateX(${(1 - k) * 900}px)`, opacity: k }); });
+
+  // S7 · elastic type
+  const v7 = vis(t, 18.45, 19.85, .2, .2);
+  st('s7', { opacity: v7 });
+  [...$('s7a').children].forEach((sp, i) => { const k = p(t, 18.5 + i * .025, 18.75 + i * .025); const e = ez(k); st(sp, { transform: `scaleY(${lerp(.2, 1, e) * (1 + Math.sin(k * Math.PI) * .18)}) scaleX(${1 + Math.sin(k * Math.PI) * -.1})`, opacity: e }); });
+  [...$('s7b').children].forEach((sp, i) => { const k = p(t, 19.15 + i * .035, 19.45 + i * .035); const e = ez(k); st(sp, { transform: `scaleY(${lerp(.1, 1, e) * (1 + Math.sin(k * Math.PI) * .28)}) scaleX(${1 + Math.sin(k * Math.PI) * -.14})`, opacity: e }); });
+
+  // S8 · botón -> chat
+  const v8 = vis(t, 19.9, 22.8, .3, .1);
+  st('s8', { opacity: v8 });
+  const bA = [245, 1150, 460, 120], bB = [80, 1030, 850, 470];      // x,y,w,h
+  const m8 = ezio(p(t, 21.1, 21.55));
+  const press = Math.sin(Math.PI * p(t, 20.92, 21.1));
+  const bi = ez(p(t, 19.95, 20.3));
+  const bx = lerp(bA[0], bB[0], m8), by = lerp(bA[1], bB[1], m8), bw = lerp(bA[2], bB[2], m8), bh = lerp(bA[3], bB[3], m8);
+  st('s8box', { left: bx + 'px', top: by + 'px', width: bw + 'px', height: bh + 'px', borderRadius: lerp(60, 32, m8) + 'px', transform: `scale(${lerp(.8, 1, bi) * (1 - press * .05)})`, background: m8 > 0 ? `rgb(${lerp(245, 244, m8)},${lerp(197, 237, m8)},${lerp(58, 224, m8)})` : BANCO_C('--acento') });
+  st('s8ghost', { left: bA[0] + 'px', top: bA[1] + 'px', width: (bA[2] - 6) + 'px', height: (bA[3] - 6) + 'px', opacity: m8 * .9 * (1 - ez(p(t, 22.2, 22.6))) });
+  st('s8btn', { opacity: 1 - ez(p(t, 21.1, 21.3)) });
+  st('s8chat', { opacity: ez(p(t, 21.35, 21.6)) });
+  const msg = 'Hola Luis, quiero recuperar mis horas 🙌', n = Math.round([...msg].length * p(t, 21.55, 22.15));
+  $('s8m1').textContent = [...msg].slice(0, n).join('');
+  st('s8m1', { opacity: n > 0 ? 1 : 0 });
+  const r2 = ez(p(t, 22.25, 22.5));
+  st('s8m2', { opacity: r2, transform: `translateY(${(1 - r2) * 20}px)` });
+  const cu = ezio(p(t, 20.35, 20.9)), cOut = ez(p(t, 21.15, 21.45));
+  st('s8cur', { left: lerp(760, bA[0] + 300, cu) + 'px', top: lerp(1560, bA[1] + 58, cu) + cOut * 200 + 'px', opacity: ez(p(t, 20.3, 20.45)) * (1 - cOut), transform: `scale(${1 - press * .15})` });
+
+  // S9 · particle logo
+  const b9 = ez(p(t, 22.6, 22.85));
+  st('s9bg', { opacity: b9 });
+  drawP($('pc2').getContext('2d'), P2, t, 22.75, 23.55, 99, 100, ez(p(t, 22.7, 22.9)), BANCO_C('--acento'));
+  const l9 = ez(p(t, 23.5, 23.85));
+  st('s9line', { width: (400 * l9) + 'px', left: (540 - 200) + 'px', opacity: l9 > 0 ? 1 : 0 });
+  const lb9 = ez(p(t, 23.75, 24.1));
+  st('s9lab', { opacity: lb9, transform: `translateY(${(1 - lb9) * 12}px)` });
+};
+
+(async () => {
+  await document.fonts.load('800 360px "SF Pro Display"'); await document.fonts.load('400 100px Anton');
+  await document.fonts.ready;
+  build();
+  seed = 7; P1 = makeSet('10 h', '800 380px "SF Pro Display", system-ui', 1250, 3800, 600, 950, 1650);
+  P2 = makeSet('DLB', '800 300px "SF Pro Display", system-ui', 900, 2400, 500, 500, 1400);
+  P2.forEach(q => { if (q.tx != null) q.tx += 65; });
+  window.seek(0); window.__ready = true;
+  if (false) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % 24.6); requestAnimationFrame(loop); }; loop(); }
+})();
+</script></body></html>

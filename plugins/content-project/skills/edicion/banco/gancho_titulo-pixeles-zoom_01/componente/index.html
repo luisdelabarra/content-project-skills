@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Medido en la referencia: golpe de zoom 1,6 → 1,0 en 0,33 s (frenada fuerte, expo.out); bloques de píxeles a los 0,07 s y palabra nítida en 0,3 s; miniaturas cada 0,1 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son DLB. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+#g { --sombra:0 6px 26px rgba(0,0,0,.5); position:absolute; left:0; top:1110px; width:1080px; height:520px; transform-origin:540px 120px; }
+.peq { position:absolute; top:0; font-size:44px; font-weight:600; color:var(--crema); text-shadow:var(--sombra); }
+#linea { position:absolute; left:538px; top:-60px; width:4px; height:0; background:var(--acento); }
+#grande { position:absolute; left:0; width:1080px; top:52px; text-align:center; font-size:150px; font-weight:900; letter-spacing:-.02em; color:var(--acento);
+  text-shadow:var(--sombra); }
+.px { position:absolute; width:22px; height:22px; background:var(--acento); opacity:0; }
+.anillo { position:absolute; top:118px; width:22px; height:22px; border-radius:50%; border:3px solid var(--crema); transform:scale(0); }
+#frase { position:absolute; left:0; width:1080px; top:216px; text-align:center; font-size:84px; font-weight:800; letter-spacing:-.01em; line-height:1;
+  text-shadow:var(--sombra); }
+#frase span { display:inline-block; opacity:0; margin:0 10px; } #frase b { color:var(--acento); font-weight:700; }
+.mini { position:absolute; width:130px; height:156px; border-radius:16px; border:3px solid var(--crema);
+  background:linear-gradient(160deg, rgba(245,197,58,.92), rgba(13,11,8,.9)); box-shadow:0 12px 28px rgba(0,0,0,.5); opacity:0;
+  display:flex; align-items:center; justify-content:center; z-index:0; }
+.mini span { font-size:72px; line-height:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+#traz { position:absolute; left:150px; top:-140px; overflow:visible; }
+.peq, #grande, #frase { z-index:1; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.0" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div id="g">
+    <div class="peq" id="p1" style="left:270px">Edita</div><div class="peq" id="p2" style="left:690px">con</div>
+    <div id="linea"></div>
+    <div id="grande">CRITERIO</div>
+    <i class="anillo" style="left:150px"></i><i class="anillo" style="left:908px"></i>
+    <div id="frase"><span>no</span><span>solo</span><span>con</span><span><b>IA</b></span></div>
+    <svg id="traz" width="60" height="60"><path id="tp" d="M6 50 L 44 8" fill="none" stroke="#F5C53A" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="mini" id="m1" style="left:62px; top:-110px; z-index:0"><span>🎬</span></div>
+    <div class="mini" id="m2" style="left:36px; top:10px; z-index:0"><span>✂️</span></div>
+    <div class="mini" id="m3" style="left:54px; top:134px; z-index:0"><span>🎧</span></div>
+  </div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+// golpe de zoom de entrada (medido 1,6 → 1,0 en 0,33 s, frenada fuerte)
+tl.fromTo('#g', { scale: 1.6, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: .33, ease: 'expo.out' }, 0);
+tl.fromTo('#p1', { opacity: 0, y: -24, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .25, ease: SUAVE }, .12);
+tl.fromTo('#p2', { opacity: 0, y: -24, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .25, ease: SUAVE }, .3);
+// la línea cae y la palabra aparece entre bloques de píxeles
+tl.to('#linea', { height: 120, duration: .1, ease: 'power2.in' }, .55).to('#linea', { top: 60, height: 0, duration: .1, ease: 'power2.out' }, .65);
+const g = document.getElementById('g');
+const P = [[250,70],[300,150],[330,40],[690,60],[740,140],[780,90],[420,190],[640,30],[820,170],[220,120],[560,200],[470,20]];
+P.forEach(([x, y], i) => { const p = document.createElement('i'); p.className = 'px'; p.style.left = x + 'px'; p.style.top = y + 'px'; g.appendChild(p);
+  tl.set(p, { opacity: 1 }, .68 + (i % 4) * .033).set(p, { opacity: 0 }, .9 + (i % 5) * .05); });
+tl.fromTo('#grande', { opacity: 0, filter: 'blur(22px)', scale: 1.08 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .3, ease: 'sine.out' }, .7);
+tl.to('.anillo', { scale: 1, duration: .25, ease: 'back.out(2)', stagger: .06 }, .95);
+// tarjetas con emoji: entrada medida fotograma a fotograma en la referencia (ver «Miniaturas con emojis que se apilan»)
+const tp = document.getElementById('tp'), TL = tp.getTotalLength(); tp.style.strokeDasharray = TL;
+tl.fromTo(tp, { strokeDashoffset: TL, opacity: 1 }, { strokeDashoffset: 0, duration: .07, ease: 'none' }, 1.067).to(tp, { opacity: 0, duration: .03 }, 1.133);
+tl.fromTo('#m1', { opacity: 0, scale: .3, rotation: 10, filter: 'blur(12px)' }, { opacity: 1, scale: 1, rotation: 5, filter: 'blur(0px)', duration: .14, ease: 'power2.out' }, 1.133);
+tl.fromTo('#m2', { opacity: 0, scale: 1.55, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: .22, ease: 'power2.out' }, 1.3);
+tl.fromTo('#m2', { filter: 'blur(18px)' }, { filter: 'blur(0px)', duration: .24, ease: 'power1.in' }, 1.3);
+tl.fromTo('#m3', { opacity: 0, scale: 1.65, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: .27, ease: 'power2.out' }, 1.367);
+tl.fromTo('#m3', { filter: 'blur(22px)' }, { filter: 'blur(0px)', duration: .26, ease: 'power1.in' }, 1.367);
+tl.to('#frase span', { opacity: 1, duration: .12, stagger: .12 }, 1.3);
+tl.to('#g', { opacity: 0, filter: 'blur(10px)', duration: .25, ease: 'power2.in' }, 2.72);
+tl.to({}, { duration: 3.0 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>

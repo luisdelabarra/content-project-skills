@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="utf-8">
+<!-- Réplica DLB del movimiento de Grace Studio57 (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+:root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
+html,body { margin:0; background:transparent; overflow:hidden; }
+#root { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"SF Pro Display",system-ui,-apple-system,sans-serif; color:var(--crema); }
+.item { position:absolute; left:50%; transform:translateX(-50%); --p:0; --h:.35; }
+.sel { position:relative; padding:18px 34px; border:3px dashed rgba(244,237,224,.85); border-radius:6px; background:rgba(13,11,8,.38);
+  font-size:66px; font-weight:800; letter-spacing:.04em; white-space:nowrap; text-shadow:0 4px 18px rgba(0,0,0,.45);
+  clip-path:inset(-14px calc((1 - var(--p)) * 100% + 14px) calc((1 - var(--h)) * 100% + 14px) -14px); }
+.sel b { color:var(--acento); font-weight:800; }
+.h { position:absolute; width:16px; height:16px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--negro); transform:scale(0); }
+.h.a { left:-10px; top:-10px; } .h.b { right:-10px; top:-10px; } .h.c { left:-10px; bottom:-10px; } .h.d { right:-10px; bottom:-10px; }
+.cur { position:absolute; left:calc(var(--p) * 100% - 4px); top:calc(var(--h) * 100% - 4px); opacity:0; filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.2" data-width="1080" data-height="1920"><div id="deriva" style="position:absolute;inset:0">
+  <div class="item" id="i1" style="top:1140px"><div class="sel">CONSTANCIA<i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i></div><svg class="cur" viewBox="0 0 40 52" width="40" height="52"><path d="M3 3 L3 42 L13 32 L20 48 L27 45 L20 29 L34 29 Z" fill="#0D0B08" stroke="#F4EDE0" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  <div class="item" id="i2" style="top:1330px"><div class="sel">DISCIPLINA <b>DIARIA</b><i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i></div><svg class="cur" viewBox="0 0 40 52" width="40" height="52"><path d="M3 3 L3 42 L13 32 L20 48 L27 45 L20 29 L34 29 Z" fill="#0D0B08" stroke="#F4EDE0" stroke-width="3" stroke-linejoin="round"/></svg></div>
+</div></div>
+<script>
+// Curva cubic-bezier medida en la referencia (sin plugins).
+function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
+  for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
+  return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const tl = gsap.timeline({ paused: true });
+// medido: arrastre del 1.er cuadro 0,50 s y del 2.º 0,60 s (diferencia con la referencia 1,0 % y 0,8 %)
+[['#i1', 0.35, .5, BZ(0.488, 0.361, 0.48, 1.025)], ['#i2', 1.12, .6, BZ(0.395, 0.122, 0.586, 1.086)]].forEach(([id, t0, dA, ARRASTRE], k) => {
+  const it = document.querySelector(id), cur = it.querySelector('.cur'), hs = it.querySelectorAll('.h');
+  // el cursor aparece un poco a la derecha y se acerca a la esquina (0,27 s medido)
+  tl.fromTo(cur, { opacity: 0, x: 70, y: 46 }, { opacity: 1, duration: .12, ease: 'none' }, t0 - .32);
+  tl.to(cur, { x: 0, y: 0, duration: .27, ease: 'sine.inOut' }, t0 - .27);
+  // arrastre: el cuadro crece con el cursor y descubre el texto
+  tl.to(it, { '--p': 1, duration: dA, ease: ARRASTRE }, t0);
+  tl.to(it, { '--h': 1, duration: .22, ease: 'power2.out' }, t0);
+  tl.to(hs, { scale: 1, duration: .22, ease: SUAVE, stagger: .03 }, t0 + dA - .06);
+  // el cursor se va hacia abajo (el último se queda y se desvanece)
+  if (k === 0) tl.to(cur, { x: -60, y: 90, opacity: 0, duration: .32, ease: 'sine.inOut' }, t0 + dA + .05);
+  else tl.to(cur, { x: 24, y: 30, duration: .9, ease: 'sine.out' }, t0 + dA + .05).to(cur, { opacity: 0, duration: .3 }, 2.7);
+});
+// deriva DLB: nada queda quieto del todo
+tl.fromTo('#deriva', { scale: 1 }, { scale: 1.02, duration: 3.2, ease: 'none', transformOrigin: '50% 65%' }, 0);
+tl.to({}, { duration: 3.2 }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body></html>
