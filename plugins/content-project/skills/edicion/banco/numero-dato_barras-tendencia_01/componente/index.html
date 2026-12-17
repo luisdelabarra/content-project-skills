@@ -3,7 +3,7 @@
 <script>window.BANCO_FONDO = "imagen";</script>
 <script src="../../visor/banco-componente.js"></script>
 <meta charset="utf-8">
-<!-- Réplica DLB del movimiento de fahiskalikavu (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s. -->
+<!-- Réplica de un movimiento de referencia (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
@@ -37,7 +37,7 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 const BARRA = BZ(0.46, 0.14, 0.32, 0.66);   // medido: ≈ sine.inOut, 0,50 s
 tl.fromTo('#tit', { opacity: 0, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: SUAVE }, 0);

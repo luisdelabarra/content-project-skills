@@ -4,6 +4,13 @@ Cada versión nueva se anuncia en Content Project. Para actualizar: «Actualiza 
 GitHub) o descarga el ZIP nuevo de la lección y dáselo a Claude.
 Formato: [versión] · fecha · qué cambia para ti.
 
+## [1.7.1] · 2026-12-17
+### Cambiado
+- **Edición Content Project sin marca CP ni marcas ajenas; vistas previas sobre silueta.** Los textos de muestra
+  del banco son genéricos (Content Project, «Tu nombre», @contentproject, logo «CP»), las fotos de ejemplo son una
+  silueta y las 75 vistas previas (`preview.mp4` y `poster.jpg`) se rehicieron sobre ella. Cambia los textos con
+  `"textos"` en tu plan. `tarjeta-imagen_collage-revista_01` pasa a llamarse `tarjeta-imagen_collage-revista_01`.
+
 ## [1.7.0] · 2026-12-17
 ### Nuevo
 - **75 animaciones en el banco (47 nuevas).** Llegan familias nuevas: dibujado a mano (checklist, círculo, flecha con

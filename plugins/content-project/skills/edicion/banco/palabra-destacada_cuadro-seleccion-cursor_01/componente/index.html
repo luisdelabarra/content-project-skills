@@ -3,7 +3,7 @@
 <script>window.BANCO_FONDO = "imagen";</script>
 <script src="../../visor/banco-componente.js"></script>
 <meta charset="utf-8">
-<!-- Réplica DLB del movimiento de Grace Studio57 (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después. -->
+<!-- Réplica de un movimiento de referencia (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
@@ -27,7 +27,7 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 // medido: arrastre del 1.er cuadro 0,50 s y del 2.º 0,60 s (diferencia con la referencia 1,0 % y 0,8 %)
 [['#i1', 0.35, .5, BZ(0.488, 0.361, 0.48, 1.025)], ['#i2', 1.12, .6, BZ(0.395, 0.122, 0.586, 1.086)]].forEach(([id, t0, dA, ARRASTRE], k) => {
@@ -43,7 +43,7 @@ const tl = gsap.timeline({ paused: true });
   if (k === 0) tl.to(cur, { x: -60, y: 90, opacity: 0, duration: .32, ease: 'sine.inOut' }, t0 + dA + .05);
   else tl.to(cur, { x: 24, y: 30, duration: .9, ease: 'sine.out' }, t0 + dA + .05).to(cur, { opacity: 0, duration: .3 }, 2.7);
 });
-// deriva DLB: nada queda quieto del todo
+// deriva: nada queda quieto del todo
 tl.fromTo('#deriva', { scale: 1 }, { scale: 1.02, duration: 3.2, ease: 'none', transformOrigin: '50% 65%' }, 0);
 tl.to({}, { duration: 3.2 }, 0);
 window.__timelines = window.__timelines || {}; window.__timelines.main = tl;

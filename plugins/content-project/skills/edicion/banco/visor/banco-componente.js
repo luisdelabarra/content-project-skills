@@ -1,10 +1,10 @@
-/* Banco DLB · runtime común de cada animación.
+/* Banco Content Project · runtime común de cada animación.
    Cada componente lo carga en su <head>:  <script src="../../visor/banco-componente.js"></script>
    - Aplica sus ajustes (../ajustes.json) y su estilo (../../estilos.json) ANTES de que se monte: colores, fondo.
    - Cuando la animación está lista, cambia los textos editados.
    - Da un mando común al visor y al render: BANCO.seek(t), BANCO.dur, BANCO.listo (promesa).
    Funciona con las 3 clases de componentes del banco: GSAP/HyperFrames (window.__timelines.main),
-   páginas con window.seek(t) (overlays de reels, vox) y escenas del motor de explicativos (window.__listo). */
+   páginas con window.seek(t) (overlays de reels, collage) y escenas del motor de explicativos (window.__listo). */
 (function () {
   const sync = (url) => { try { const x = new XMLHttpRequest(); x.open('GET', url + '?v=' + Date.now(), false); x.send(); return x.status === 200 ? JSON.parse(x.responseText) : null; } catch (e) { return null; } };
   const enVisor = location.search.includes('banco');          // dentro del visor o del render: sin reproducción propia
@@ -40,7 +40,7 @@
     const tl = window.__timelines && window.__timelines.main;
     if (tl) return { dur: tl.duration(), seek: (t) => tl.seek(t, false) };
     if (typeof window.seek === 'function' && (window.__ready || window.__listo)) {
-      let dl = 0; try { dl = DUR; } catch (e) {}  // const DUR de la página (vox, overlays)
+      let dl = 0; try { dl = DUR; } catch (e) {}  // const DUR de la página (collage, overlays)
       const d = window.__dur || window.DUR || dl || +document.body.dataset.duracion || 10;
       return { dur: d, seek: (t) => window.seek(t) };
     }

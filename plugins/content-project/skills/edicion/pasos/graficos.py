@@ -183,7 +183,7 @@ def principal():
     # Zoom tope: con los zooms «punch» la cámara llega a camara.punch.desde (1,25). Los subtítulos
     # van SIEMPRE debajo del cuello, también con ese zoom: si no caben, se baja el tope del zoom (nunca se suben los
     # subtítulos al cuello). Cuello de la camiseta ≈ centro de la cara + 0,67 × alto de la caja de la cara (medido
-    # en luisdlb_20261208_01: cuello del polo a 950 px con la cara en y 459-879). Los subtítulos van JUSTO debajo
+    # en un reel de prueba: cuello del polo a 950 px con la cara en y 459-879). Los subtítulos van JUSTO debajo
     # (marca → subtitulos.bajo_cuello_px, 40 por defecto), no en el pecho.
     punch = marca["camara"].get("punch")
     limite_subs = H - marca["zona_segura"]["abajo"] - 260

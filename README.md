@@ -30,4 +30,4 @@ Uso exclusivo de alumnos de Content Project. Lee `plugins/content-project/skills
 
 ---
 
-Este repositorio se genera con `empaquetar.py` desde el repositorio de trabajo (privado) `luisdelabarra/edicion-reels-cp`. No se edita a mano: cualquier cambio a mano se pierde en la próxima versión.
+Este repositorio se genera automáticamente con cada versión. No se edita a mano: cualquier cambio a mano se pierde en la próxima versión.

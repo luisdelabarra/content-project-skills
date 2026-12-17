@@ -1,7 +1,7 @@
 [
  {
-  "nombre": "DLB oscuro",
-  "descripcion": "Marca DLB: amarillo sobre negro cálido.",
+  "nombre": "Oscuro",
+  "descripcion": "Amarillo sobre negro cálido.",
   "vars": {
    "--acento": "#F5C53A",
    "--alerta": "#FF5A4E",
@@ -12,8 +12,8 @@
   }
  },
  {
-  "nombre": "DLB claro",
-  "descripcion": "Marca DLB sobre crema.",
+  "nombre": "Claro",
+  "descripcion": "Sobre crema.",
   "vars": {
    "--acento": "#F5C53A",
    "--alerta": "#FF5A4E",

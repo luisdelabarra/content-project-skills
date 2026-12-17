@@ -3,7 +3,7 @@
 <script>window.BANCO_FONDO = "original";</script>
 <script src="../../visor/banco-componente.js"></script>
 <meta charset="utf-8">
-<!-- Medido en la referencia: etiquetas cada ~0,07 s con salto (back.out) y desenfoque; destello en negativo de 2 fotogramas; salida en barrido de ~0,2 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son DLB. -->
+<!-- Medido en la referencia: etiquetas cada ~0,07 s con salto (back.out) y desenfoque; destello en negativo de 2 fotogramas; salida en barrido de ~0,2 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son CP. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
@@ -35,12 +35,12 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 const esc = document.getElementById('esc');
 const T = [['Guion',250,780],['Corte',760,800],['Subtítulos',170,960],['Color',800,980],['Sonido',230,1150],['Zoom',780,1160],['Gráficos',420,1250],['Ritmo',640,700],['Gancho',380,690],['Música',620,1270]];
 // Las etiquetas giran despacio alrededor de la esfera (contenedor #orb) y cada una flota: nada se queda quieto
-// (regla de Luis). Sin destellos: el «negativo» de 2 fotogramas de la referencia parecía un error (2026-12-15).
+// (regla del banco). Sin destellos: el «negativo» de 2 fotogramas de la referencia parecía un error (2026-12-15).
 const orb = document.createElement('div'); orb.id = 'orb'; orb.style.cssText = 'position:absolute;inset:0;transform-origin:540px 960px'; esc.appendChild(orb);
 const ola = (f, fase) => (x) => Math.sin(x * Math.PI * 2 * f + fase);          // vaivén continuo (factor −1…1)
 T.forEach(([t, x, y], i) => { const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = '<u></u>' + t; d.style.left = x + 'px'; d.style.top = y + 'px'; orb.appendChild(d);

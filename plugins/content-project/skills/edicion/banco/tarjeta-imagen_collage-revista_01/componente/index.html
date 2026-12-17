@@ -58,7 +58,7 @@ canvas{position:absolute;left:0;top:0}
     <div id="s4c" class="pill" style="left:560px;top:1418px">😴 Dormir</div>
   </div>
 
-  <!-- S5 vox collage -->
+  <!-- S5 collage -->
   <div id="s5" class="abs" style="left:0;top:0;width:1080px;height:1920px">
     <svg width="1080" height="1920" class="abs" style="left:0;top:0">
       <defs>
@@ -86,7 +86,7 @@ canvas{position:absolute;left:0;top:0}
     <div class="abs" style="left:44px;top:36px;width:762px;height:84px;border-radius:42px;background:rgba(244,237,224,.08)"></div>
     <div id="s6ind" class="abs" style="top:42px;width:375px;height:72px;border-radius:36px;background:var(--acento)"></div>
     <div id="s6t1" class="abs lbl" style="left:50px;top:42px;width:375px;height:72px;line-height:72px;text-align:center;font-size:34px">Editando tú</div>
-    <div id="s6t2" class="abs lbl" style="left:425px;top:42px;width:375px;height:72px;line-height:72px;text-align:center;font-size:34px">Con DLB</div>
+    <div id="s6t2" class="abs lbl" style="left:425px;top:42px;width:375px;height:72px;line-height:72px;text-align:center;font-size:34px">Con CP</div>
     <div id="s6p1" class="abs" style="left:0;top:150px;width:850px;height:340px">
       <div class="row" style="top:0">🎬 15 reels<b>/semana</b></div>
       <div class="row" style="top:104px">⏱ Tu tiempo<b style="color:var(--alerta)">10 h</b></div>
@@ -112,8 +112,8 @@ canvas{position:absolute;left:0;top:0}
       <div id="s8btn" class="abs" style="left:0;top:0;width:100%;height:120px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:48px;font-weight:800;color:var(--negro);white-space:nowrap">✉️ Escríbeme</div>
       <div id="s8chat" class="abs" style="left:0;top:0;width:850px;height:470px">
         <div class="abs" style="left:0;top:0;width:850px;height:100px;background:rgba(13,11,8,.06);display:flex;align-items:center;gap:18px;padding-left:34px;box-sizing:border-box">
-          <div style="width:60px;height:60px;border-radius:30px;background:var(--negro);color:var(--acento);font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center">DLB</div>
-          <div style="color:var(--negro);font-size:32px;font-weight:800">Luis DLB<div style="font-size:22px;font-weight:600;opacity:.6">activo ahora</div></div>
+          <div style="width:60px;height:60px;border-radius:30px;background:var(--negro);color:var(--acento);font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center">CP</div>
+          <div style="color:var(--negro);font-size:32px;font-weight:800">Content Project<div style="font-size:22px;font-weight:600;opacity:.6">activo ahora</div></div>
         </div>
         <div id="s8m1" class="bub" style="right:34px;top:136px;background:var(--negro);color:#fff;border-bottom-right-radius:8px"></div>
         <div id="s8m2" class="bub" style="left:34px;top:300px;background:#fff;color:var(--negro);border-bottom-left-radius:8px">¡Conversamos! 👋</div>
@@ -151,7 +151,7 @@ const SC = [
   ['animated-chart · chart morph', 3.07, 7.55],
   ['motion-effects · 14 glass focus', 7.55, 9.98],
   ['motion-effects · 15 flowing paths', 10.0, 12.6],
-  ['vox-explainer', 12.6, 15.5],
+  ['collage-explainer', 12.6, 15.5],
   ['motion-effects · 04 tabs → panels', 15.5, 18.45],
   ['motion-effects · 10 elastic type', 18.45, 19.85],
   ['motion-effects · 01 button → chat', 19.88, 22.73],
@@ -304,7 +304,7 @@ window.seek = function (t) {
     }
   });
 
-  // S5 · vox collage (movimiento "a dos": 15 fps)
+  // S5 · collage (movimiento "a dos": 15 fps)
   const t5 = Math.floor(t * 15) / 15;
   const in5 = ez(p(t5, 12.6, 12.95)), out5 = ezio(p(t5, 15.3, 15.55));
   st('s5', { opacity: (t >= 12.6 && t < 15.55) ? 1 : 0, transform: `translateY(${(1 - in5) * 1920 + out5 * -1920}px)` });
@@ -342,7 +342,7 @@ window.seek = function (t) {
   st('s8ghost', { left: bA[0] + 'px', top: bA[1] + 'px', width: (bA[2] - 6) + 'px', height: (bA[3] - 6) + 'px', opacity: m8 * .9 * (1 - ez(p(t, 22.2, 22.6))) });
   st('s8btn', { opacity: 1 - ez(p(t, 21.1, 21.3)) });
   st('s8chat', { opacity: ez(p(t, 21.35, 21.6)) });
-  const msg = 'Hola Luis, quiero recuperar mis horas 🙌', n = Math.round([...msg].length * p(t, 21.55, 22.15));
+  const msg = 'Hola, quiero recuperar mis horas 🙌', n = Math.round([...msg].length * p(t, 21.55, 22.15));
   $('s8m1').textContent = [...msg].slice(0, n).join('');
   st('s8m1', { opacity: n > 0 ? 1 : 0 });
   const r2 = ez(p(t, 22.25, 22.5));
@@ -365,7 +365,7 @@ window.seek = function (t) {
   await document.fonts.ready;
   build();
   seed = 7; P1 = makeSet('10 h', '800 380px "SF Pro Display", system-ui', 1250, 3800, 600, 950, 1650);
-  P2 = makeSet('DLB', '800 300px "SF Pro Display", system-ui', 900, 2400, 500, 500, 1400);
+  P2 = makeSet('CP', '800 300px "SF Pro Display", system-ui', 900, 2400, 500, 500, 1400);
   P2.forEach(q => { if (q.tx != null) q.tx += 65; });
   window.seek(0); window.__ready = true;
   if (false) { const t0 = performance.now(); const loop = () => { window.seek(((performance.now() - t0) / 1000) % 24.6); requestAnimationFrame(loop); }; loop(); }

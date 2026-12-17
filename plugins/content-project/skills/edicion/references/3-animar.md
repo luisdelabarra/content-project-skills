@@ -82,7 +82,7 @@ Escribe `trabajo/frases.txt` a partir de `palabras.json` (formato en la cabecera
 - palabras que Whisper suele escribir mal (nombres, marcas, anglicismos, palabras parecidas: «compresamos» por
   «conversamos»), comparándolas con lo que tiene sentido en la frase y con el vocabulario de `aprendizajes.md`.
 - palabras que Whisper **repite o se inventa** en `palabras.json` (un «yo, yo» que solo se dice una vez, o una palabra
-  del vocabulario pegada al final: «conversa DLB»). Si dudas, transcribe ese trozo solo y sin `--vocab`
+  del vocabulario pegada al final: «conversa CP»). Si dudas, transcribe ese trozo solo y sin `--vocab`
   (recórtalo de `cortado16k.wav` con ffmpeg). Si se confirma, arregla `palabras.json` (junta o quita esas palabras
   conservando los tiempos) antes de escribir `frases.txt`: `subtitulos.py` exige que casen palabra por palabra.
 - palabras que Whisper parte en dos («2» «-3»): escríbelas juntas con guion («2-3») y `subtitulos.py` las une.

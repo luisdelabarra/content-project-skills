@@ -29,7 +29,7 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 // medido a 30 fps en la referencia (ver nota del archivo)
 const tp = document.getElementById('tp'), L = tp.getTotalLength(); tp.style.strokeDasharray = L;

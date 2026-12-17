@@ -5,7 +5,7 @@
   "descripcion": "Fondo claro con luz de ventana que se mueve; un disco nace de un punto, se pasa un 13 % y se asienta despacio con un emoji dentro; etiqueta arriba, dos palabras (sans + serif) y un trazo a lápiz que rodea la segunda; ondas que se dibujan abajo.",
   "duracion_s": 5.0,
   "estado": "Aprobada",
-  "notas": "Ajustes de Luis: círculo 510 px, emoji 🧠 en PNG nítido (cerebro.png, 300 px), «Lo que importa» 76 px pegado al círculo, título subido, wiggle velocidad 0,6. Cerebro cambiado por imagen generada en Higgsfield (gpt_image_2_6 + quitar fondo, 2026-12-10): componente/cerebro_hf.png. Luis eligió el cerebro de Higgsfield.",
+  "notas": "Ajustes: círculo 510 px, emoji 🧠 en PNG nítido (cerebro.png, 300 px), «Lo que importa» 76 px pegado al círculo, título subido, wiggle velocidad 0,6. Cerebro cambiado por imagen generada con IA: componente/cerebro_hf.png.",
   "titulo": "Disco y trazo a lápiz",
   "tipo": "pantalla completa"
  },
@@ -50,8 +50,8 @@
   "estado": "Replicada"
  },
  {
-  "nombre": "tarjeta-imagen_collage-vox_01",
-  "titulo": "Collage estilo Vox",
+  "nombre": "tarjeta-imagen_collage-revista_01",
+  "titulo": "Collage de revista",
   "categoria": "tarjeta-imagen",
   "descripcion": "Papel rasgado con trama de puntos, recorte en blanco y negro, hora y sello rojo, animado «a dos».",
   "duracion_s": 2.9,
@@ -63,7 +63,7 @@
   "nombre": "interfaz_pestanas-a-paneles_01",
   "titulo": "Pestañas → paneles",
   "categoria": "interfaz",
-  "descripcion": "Comparación con pestañas que se convierten en paneles («Editando tú» vs «Con DLB»).",
+  "descripcion": "Comparación con pestañas que se convierten en paneles («Editando tú» vs «Con CP»).",
   "duracion_s": 2.95,
   "tipo": "capa sobre video",
   "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
@@ -93,7 +93,7 @@
   "nombre": "logo_logo-de-particulas_01",
   "titulo": "Logo de partículas",
   "categoria": "logo",
-  "descripcion": "Partículas que se juntan y forman el logo «DLB».",
+  "descripcion": "Partículas que se juntan y forman el logo «CP».",
   "duracion_s": 1.87,
   "tipo": "capa sobre video",
   "notas": "Capa transparente: se pone encima del video de la persona. El fondo de muestra es un fotograma del reel.",
@@ -193,7 +193,7 @@
   "nombre": "palabra-destacada_cuadro-seleccion-cursor_01",
   "titulo": "Cuadro de selección con cursor",
   "categoria": "palabra-destacada",
-  "descripcion": "Réplica DLB del movimiento de Grace Studio57 (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después.",
+  "descripcion": "Réplica de un movimiento de referencia (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después.",
   "tipo": "capa sobre video",
   "duracion_s": 3.2,
   "estado": "Aprobada",
@@ -203,7 +203,7 @@
   "nombre": "lista-pasos_tarjeta-colgada-lista_01",
   "titulo": "Tarjeta colgada con lista",
   "categoria": "lista-pasos",
-  "descripcion": "Réplica DLB del movimiento de Motiondesigners2D 01 (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s.",
+  "descripcion": "Réplica de un movimiento de referencia (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s.",
   "tipo": "capa sobre video",
   "duracion_s": 3.0,
   "estado": "Aprobada",
@@ -213,7 +213,7 @@
   "nombre": "numero-dato_barras-comparadas_01",
   "titulo": "Dos barras que se comparan",
   "categoria": "numero-dato",
-  "descripcion": "Réplica DLB del movimiento de Motiondesigners2D 02 (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura.",
+  "descripcion": "Réplica de un movimiento de referencia (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura.",
   "tipo": "capa sobre video",
   "duracion_s": 2.6,
   "estado": "Aprobada",
@@ -223,7 +223,7 @@
   "nombre": "numero-dato_barras-tendencia_01",
   "titulo": "Barras con tendencia y etiquetas",
   "categoria": "numero-dato",
-  "descripcion": "Réplica DLB del movimiento de fahiskalikavu (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s.",
+  "descripcion": "Réplica de un movimiento de referencia (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s.",
   "tipo": "capa sobre video",
   "duracion_s": 3.4,
   "estado": "Aprobada",
@@ -286,7 +286,7 @@
   "descripcion": "Tres renglones con casillas dibujadas a mano; cada casilla se marca con un check que se traza, uno tras otro.",
   "duracion_s": 4.0,
   "tipo": "capa sobre video",
-  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo. Pendiente de aprobación de Luis.",
+  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo.",
   "estado": "Replicada"
  },
  {
@@ -296,7 +296,7 @@
   "descripcion": "Una frase corta y una palabra clave grande; un óvalo a mano la rodea trazo a trazo y dos rayitas de énfasis saltan al lado. El trazo tiembla un poco, como dibujado.",
   "duracion_s": 3.2,
   "tipo": "capa sobre video",
-  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo. Pendiente de aprobación de Luis.",
+  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo.",
   "estado": "Replicada"
  },
  {
@@ -306,7 +306,7 @@
   "descripcion": "Una nota escrita a mano aparece al costado y una flecha curva se dibuja desde ella señalando hacia el centro, sin tapar la cara.",
   "duracion_s": 3.2,
   "tipo": "capa sobre video",
-  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo. Pendiente de aprobación de Luis.",
+  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo.",
   "estado": "Replicada"
  },
  {
@@ -316,7 +316,7 @@
   "descripcion": "Pizarra oscura con textura de tiza: el título se subraya, tres recuadros a mano aparecen uno tras otro unidos por flechas que se dibujan, y el último se rodea en color.",
   "duracion_s": 5.5,
   "tipo": "pantalla completa",
-  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo. Pendiente de aprobación de Luis.",
+  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo.",
   "estado": "Replicada"
  },
  {
@@ -326,7 +326,7 @@
   "descripcion": "Una palabra se tacha con un garabato rojo, debajo se escribe la palabra nueva y un doble subrayado amarillo la remata. Para «antes / ahora» o «error / solución».",
   "duracion_s": 3.6,
   "tipo": "capa sobre video",
-  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo. Pendiente de aprobación de Luis.",
+  "notas": "Tanda «a mano». Letra Marker Felt / Chalkboard SE (de macOS) y temblor de línea 8 veces por segundo.",
   "estado": "Replicada"
  },
  {
@@ -336,7 +336,7 @@
   "descripcion": "Tres etiquetas de papel con agujero y cinta se pegan de golpe en el pecho, una tras otra, cada una con una palabra clave.",
   "duracion_s": 3.8,
   "tipo": "capa sobre video",
-  "notas": "Tanda «collage y papel». Pendiente de aprobación de Luis.",
+  "notas": "Tanda «collage y papel».",
   "estado": "Replicada"
  },
  {
@@ -366,7 +366,7 @@
   "descripcion": "Tres palabras recortadas de papeles distintos (cada una con su letra y su color) se pegan una tras otra con un golpe, a saltos como stop motion.",
   "duracion_s": 3.2,
   "tipo": "capa sobre video",
-  "notas": "Tanda «collage y papel». Pendiente de aprobación de Luis.",
+  "notas": "Tanda «collage y papel».",
   "estado": "Replicada"
  },
  {
@@ -396,7 +396,7 @@
   "descripcion": "Seis tarjetas numeradas en un anillo 3D dan una vuelta y frenan; la del frente crece y se enciende en color.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL). Pendiente de aprobación de Luis.",
+  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL).",
   "estado": "Replicada"
  },
  {
@@ -406,7 +406,7 @@
   "descripcion": "Un prisma 3D largo gira sobre sí mismo con un golpe en cada cuarto de vuelta y muestra cuatro palabras, una por cara. Va bajo la cara.",
   "duracion_s": 3.4,
   "tipo": "capa sobre video",
-  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL). Pendiente de aprobación de Luis.",
+  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL).",
   "estado": "Replicada"
  },
  {
@@ -416,7 +416,7 @@
   "descripcion": "Vista isométrica: sobre una cuadrícula crecen tres bloques como una escalera, cada uno con su etiqueta flotando; el último se enciende en color.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL). Pendiente de aprobación de Luis.",
+  "notas": "Tanda «escenas 3D» (3D de CSS, sin WebGL).",
   "estado": "Replicada"
  },
  {
@@ -436,7 +436,7 @@
   "descripcion": "Tres círculos se dibujan con brillo uno tras otro y se acercan hasta cruzarse; en el centro aparece la palabra clave en color.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -446,7 +446,7 @@
   "descripcion": "Un teléfono y una tarjeta entran por los lados; entre ellos gira un ícono de flechas circulares y los dos objetos cambian de lugar en arco.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -456,7 +456,7 @@
   "descripcion": "Desde el centro salen ondas circulares sin parar y aparecen tres etiquetas escalonadas que rebotan al entrar.",
   "duracion_s": 4.2,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -476,7 +476,7 @@
   "descripcion": "Una palabra gigante cae de golpe con sacudida y separación de color (rojo y azul) que se junta; luego parpadea una vez. Va bajo la cara.",
   "duracion_s": 2.8,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -506,7 +506,7 @@
   "descripcion": "Un círculo punteado gira y dentro cambia el número; al lado pasan tres puntos con título en negrita y subtítulo en cursiva serif, entrando y saliendo desenfocados.",
   "duracion_s": 6.0,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -526,7 +526,7 @@
   "descripcion": "Etiqueta FUENTE y el nombre de la fuente con una línea que se dibuja; para citar de dónde sale un dato.",
   "duracion_s": 3.5,
   "tipo": "capa sobre video",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  },
  {
@@ -536,7 +536,7 @@
   "descripcion": "Una pastilla con un círculo de @ que entra con rebote; el usuario se escribe letra a letra y un subrayado lo remata.",
   "duracion_s": 3.5,
   "tipo": "capa sobre video",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  },
  {
@@ -546,7 +546,7 @@
   "descripcion": "Una barra de acento crece desde la izquierda, abre una tarjeta de cristal oscuro con el nombre en blanco y el cargo en acento; al final se recoge.",
   "duracion_s": 4.0,
   "tipo": "capa sobre video",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  },
  {
@@ -556,7 +556,7 @@
   "descripcion": "Una cifra cuenta hacia arriba en el centro mientras alrededor brotan pequeños íconos de colores que se alejan despacio.",
   "duracion_s": 4.2,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -566,7 +566,7 @@
   "descripcion": "Cada dígito gira como un rodillo de máquina tragamonedas y frena uno tras otro con un pequeño rebote; abajo entra la etiqueta en un recuadro amarillo.",
   "duracion_s": 3.4,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -596,7 +596,7 @@
   "descripcion": "Sobre una tarjeta crema, una palabra borrosa; una lupa la cruza y dentro del lente se ve nítida y más grande; al salir la lupa, la palabra queda nítida. Va bajo la cara.",
   "duracion_s": 3.4,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -616,7 +616,7 @@
   "descripcion": "Un punto crece hasta ser un círculo con una foto dentro; al lado entra una palabra chica y luego otra en negrita, y se dibuja un trazo curvo debajo. Va bajo la cara.",
   "duracion_s": 3.6,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (medida con analizar-animacion); textos, colores y formas son DLB. Pendiente de aprobación de Luis. La foto es componente/foto.jpg: reemplázala por la del cliente.",
+  "notas": "Solo se copió el movimiento (medida con analizar-animacion); textos, colores y formas son propios. La foto es componente/foto.jpg: reemplázala por la del cliente.",
   "estado": "Replicada"
  },
  {
@@ -626,7 +626,7 @@
   "descripcion": "Una foto con esquinas redondeadas entra girando en 3D, se voltea para mostrar su reverso en blanco y negro y debajo se escribe un texto amarillo.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis. La foto es componente/foto.jpg: reemplázala por la del cliente.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios. La foto es componente/foto.jpg: reemplázala por la del cliente.",
   "estado": "Replicada"
  },
  {
@@ -646,7 +646,7 @@
   "descripcion": "Sobre fondo claro punteado, un título serif aparece palabra a palabra, un teléfono plano cae con sombra suave y abajo rebota una etiqueta tipo píldora.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis. La foto es componente/foto.jpg: reemplázala por la del cliente.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios. La foto es componente/foto.jpg: reemplázala por la del cliente.",
   "estado": "Replicada"
  },
  {
@@ -656,7 +656,7 @@
   "descripcion": "Una línea en letra cursiva se escribe de izquierda a derecha y debajo entra una frase en negrita roja que se enfoca con brillo. Va bajo la cara.",
   "duracion_s": 3.4,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -666,7 +666,7 @@
   "descripcion": "Una palabra gigante y tenue se desliza despacio de fondo, mientras delante una frase corta y la palabra clave aparecen letra por letra desenfocadas; cruzan franjas de luz.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -676,7 +676,7 @@
   "descripcion": "En una tarjeta oscura entra una línea chica y luego una palabra grande que cae un poco corrida a la derecha y se acomoda despacio; debajo se dibuja un subrayado punteado. Va bajo la cara.",
   "duracion_s": 2.8,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -686,7 +686,7 @@
   "descripcion": "Una palabra a la vez aparece en el centro desenfocada y con brillo amarillo, se enfoca, se queda un instante y se desvanece. Va bajo la cara.",
   "duracion_s": 3.4,
   "tipo": "capa sobre video",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -696,7 +696,7 @@
   "descripcion": "Las palabras de una frase aparecen sueltas y giradas por la pantalla, una tras otra, y luego vuelan a su lugar para formar la frase; la palabra clave se enciende en color.",
   "duracion_s": 4.5,
   "tipo": "pantalla completa",
-  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son DLB. Pendiente de aprobación de Luis.",
+  "notas": "Solo se copió el movimiento (tiempos tomados fotograma a fotograma de la referencia); textos, colores y formas son propios.",
   "estado": "Replicada"
  },
  {
@@ -716,7 +716,7 @@
   "descripcion": "Tres bandas inclinadas (acento, crema y negro) cruzan el cuadro de izquierda a derecha, lo tapan del todo a mitad y salen por el otro lado.",
   "duracion_s": 0.8,
   "tipo": "transicion",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  },
  {
@@ -726,7 +726,7 @@
   "descripcion": "Un círculo de color acento crece desde el centro hasta tapar el cuadro y un agujero se abre desde el centro para descubrir el plano siguiente.",
   "duracion_s": 0.9,
   "tipo": "transicion",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  },
  {
@@ -736,7 +736,7 @@
   "descripcion": "Una tira de color y una hoja de papel crema con bordes rasgados suben desde abajo, tapan el cuadro y siguen hacia arriba para descubrir el plano siguiente.",
   "duracion_s": 1.0,
   "tipo": "transicion",
-  "notas": "Tanda «collage y papel». Pendiente de aprobación de Luis.",
+  "notas": "Tanda «collage y papel».",
   "estado": "Replicada"
  },
  {
@@ -746,7 +746,7 @@
   "descripcion": "Seis franjas verticales caen desde arriba una tras otra, alternando acento y negro, tapan el cuadro y siguen hacia abajo para descubrirlo.",
   "duracion_s": 0.9,
   "tipo": "transicion",
-  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos). Pendiente de aprobación de Luis.",
+  "notas": "Primera tanda para llenar huecos del banco (transiciones y rótulos).",
   "estado": "Replicada"
  }
 ]

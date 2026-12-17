@@ -3,7 +3,7 @@
 <script>window.BANCO_FONDO = "imagen";</script>
 <script src="../../visor/banco-componente.js"></script>
 <meta charset="utf-8">
-<!-- Réplica DLB del movimiento de Motiondesigners2D 01 (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s. -->
+<!-- Réplica de un movimiento de referencia (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
@@ -32,7 +32,7 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 // referencia: la tarjeta aparece pequeña (0,16 s), salta de golpe con un corte de cámara y luego se acerca despacio
 tl.fromTo('#card', { scale: .72, opacity: 0, rotation: -3, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16, ease: 'power1.out' }, .1);
@@ -44,7 +44,7 @@ tl.fromTo('#raya', { scaleX: 0 }, { scaleX: 1, duration: .5, ease: SUAVE }, .55)
 document.querySelectorAll('.fila').forEach((f, i) => {
   tl.fromTo(f, { opacity: 0, x: -18, filter: 'blur(6px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .20, ease: 'power1.out' }, .5 + i * .6);
 });
-// leve balanceo de la tarjeta colgada y deriva DLB
+// leve balanceo de la tarjeta colgada y deriva
 tl.to('#card', { rotation: 1.2, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, .7);
 tl.fromTo('#deriva', { scale: 1 }, { scale: 1.02, duration: 3, ease: 'none', transformOrigin: '50% 65%' }, 0);
 tl.to({}, { duration: 3.0 }, 0);

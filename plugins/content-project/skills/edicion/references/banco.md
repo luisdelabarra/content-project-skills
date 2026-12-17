@@ -156,7 +156,7 @@ subtítulos. Ves cada una en `banco/<nombre>/preview.mp4` (o su `poster.jpg`).
 
 **Palabra destacada**
 - `palabra-destacada_disco-y-trazo_01` — Disco y trazo a lápiz (5.0 s · pantalla completa). Fondo claro con luz de ventana que se mueve; un disco nace de un punto, se pasa un 13 % y se asienta despacio con un emoji dentro; etiqueta arriba, dos palabras (sans + serif) y un trazo a lápiz que rodea la segunda; ondas que se dibujan abajo.
-- `palabra-destacada_cuadro-seleccion-cursor_01` — Cuadro de selección con cursor (3.2 s). Réplica DLB del movimiento de Grace Studio57 (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después.
+- `palabra-destacada_cuadro-seleccion-cursor_01` — Cuadro de selección con cursor (3.2 s). Réplica de un movimiento de referencia (cuadro punteado que arrastra un cursor). Medido: arrastre 0,50 s y 0,60 s (cubic-bezier ajustado, <1 % de diferencia); el cursor se acerca 0,27 s; segunda palabra 0,77 s después.
 - `palabra-destacada_escena-cerebro-orbita_01` — Escena: cerebro con objetos en órbita (5.2 s · pantalla completa). Escena nocturna: frase arriba, un cerebro en el centro con objetos que orbitan, palabra clave y cierre debajo.
 - `palabra-destacada_frase-subrayado_01` — Frase con subrayado a mano (2.13 s). Frase grande bajo la cara con la palabra clave subrayada a mano y un emoji.
 - `palabra-destacada_lupa-revela_01` — Lupa que revela la palabra (3.4 s). Sobre una tarjeta crema, una palabra borrosa; una lupa la cruza y dentro del lente se ve nítida y más grande; al salir la lupa, la palabra queda nítida. Va bajo la cara.
@@ -166,22 +166,22 @@ subtítulos. Ves cada una en `banco/<nombre>/preview.mp4` (o su `poster.jpg`).
 - `numero-dato_milestone-particulas_01` — Milestone de partículas (3.02 s). Miles de partículas forman una cifra grande («10 h») con una línea y etiqueta que aparecen debajo.
 - `numero-dato_grafico-barras-morph_01` — Gráfico de barras que se funde (4.48 s). 15 barras crecen una a una y se funden en un solo bloque con el total.
 - `numero-dato_panel-zoom_01` — Panel con zoom (4.48 s). Panel de 4 datos que cuentan y la cámara hace zoom al importante mientras el resto se desenfoca.
-- `numero-dato_barras-comparadas_01` — Dos barras que se comparan (2.6 s). Réplica DLB del movimiento de Motiondesigners2D 02 (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura.
-- `numero-dato_barras-tendencia_01` — Barras con tendencia y etiquetas (3.4 s). Réplica DLB del movimiento de fahiskalikavu (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s.
+- `numero-dato_barras-comparadas_01` — Dos barras que se comparan (2.6 s). Réplica de un movimiento de referencia (dos barras que crecen a la vez). Medido: las dos crecen 1,64 s con cubic-bezier(0.42,0.23,0.63,0.87), la segunda a la mitad de altura.
+- `numero-dato_barras-tendencia_01` — Barras con tendencia y etiquetas (3.4 s). Réplica de un movimiento de referencia (4 barras escalonadas, línea de tendencia y etiquetas en cuadro punteado). Medido: cada barra 0,50 s ≈ sine.inOut, desfase 0,04–0,07 s; etiquetas cada 0,75 s.
 - `numero-dato_iconos-alrededor_01` — Cifra con íconos alrededor (4.2 s · pantalla completa). Una cifra cuenta hacia arriba en el centro mientras alrededor brotan pequeños íconos de colores que se alejan despacio.
 - `numero-dato_rodillo-digitos_01` — Número de rodillo (3.4 s). Cada dígito gira como un rodillo de máquina tragamonedas y frena uno tras otro con un pequeño rebote; abajo entra la etiqueta en un recuadro amarillo.
 
 **Listas y pasos**
 - `lista-pasos_caminos-que-fluyen_01` — Caminos que fluyen (2.6 s). Un círculo de origen alimenta varios destinos con líneas que fluyen con puntos.
 - `lista-pasos_tarjetas-apiladas_01` — Tarjetas apiladas (2.6 s). Cada palabra entra como una tarjeta que empuja a la anterior hacia atrás.
-- `lista-pasos_tarjeta-colgada-lista_01` — Tarjeta colgada con lista (3.0 s). Réplica DLB del movimiento de Motiondesigners2D 01 (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s.
+- `lista-pasos_tarjeta-colgada-lista_01` — Tarjeta colgada con lista (3.0 s). Réplica de un movimiento de referencia (tarjeta clavada que crece y lista que aparece). Referencia: la tarjeta entra pequeña (0,16 s), salta con un corte y se acerca despacio; cada fila 0,20 s, una cada 0,60 s.
 - `lista-pasos_checks-pantalla-dividida_01` — Lista de checks en pantalla dividida (4.57 s · pantalla dividida). Arriba: título en serif y una lista de tareas que se marcan una a una en su palabra; abajo va la persona.
 - `lista-pasos_circulo-punteado_01` — Lista con círculo punteado (6 s · pantalla completa). Un círculo punteado gira y dentro cambia el número; al lado pasan tres puntos con título en negrita y subtítulo en cursiva serif, entrando y saliendo desenfocados.
 - `lista-pasos_pastillas_01` — Pastillas que se apilan (2.22 s). Etiqueta y dos pastillas con emoji que entran una tras otra en su palabra.
 
 **Tarjetas e imagen**
 - `tarjeta-imagen_vidrio-enfoque_01` — Enfoque de vidrio (2.43 s). Tarjeta de vidrio esmerilado y una lente que enfoca un dato mientras el resto se oscurece.
-- `tarjeta-imagen_collage-vox_01` — Collage estilo Vox (2.9 s). Papel rasgado con trama de puntos, recorte en blanco y negro, hora y sello rojo, animado «a dos».
+- `tarjeta-imagen_collage-revista_01` — Collage de revista (2.9 s). Papel rasgado con trama de puntos, recorte en blanco y negro, hora y sello rojo, animado «a dos».
 - `tarjeta-imagen_revelado-foto_01` — Revelado de foto (1.87 s). Un bloque amarillo y luego la foto entra con un barrido, con la marca debajo.
 - `tarjeta-imagen_miniaturas-emojis_01` — Miniaturas con emojis que se apilan (2.4 s). Tres tarjetas con un emoji o elemento dentro se apilan a la izquierda: la primera crece desde pequeña y las otras caen desde muy cerca, desenfocadas, encima de la anterior.
 - `tarjeta-imagen_cristal-precio-valor_01` — Tarjeta de cristal: de precio a valor (4.2 s). Una tarjeta de cristal cae con desenfoque; un trazo la rodea, unos bloques «escriben» y sale la idea con una ✕; luego se encoge en un botón con cursor y la idea cambia a la buena con un anillo.
@@ -191,7 +191,7 @@ subtítulos. Ves cada una en `banco/<nombre>/preview.mp4` (o su `poster.jpg`).
 - `tarjeta-imagen_telefono-etiqueta_01` — Teléfono con título y etiqueta (4.5 s · pantalla completa). Sobre fondo claro punteado, un título serif aparece palabra a palabra, un teléfono plano cae con sombra suave y abajo rebota una etiqueta tipo píldora.
 
 **Interfaz y apps**
-- `interfaz_pestanas-a-paneles_01` — Pestañas → paneles (2.95 s). Comparación con pestañas que se convierten en paneles («Editando tú» vs «Con DLB»).
+- `interfaz_pestanas-a-paneles_01` — Pestañas → paneles (2.95 s). Comparación con pestañas que se convierten en paneles («Editando tú» vs «Con CP»).
 - `interfaz_busqueda-resultados_01` — Búsqueda → resultados (2.9 s). Se escribe una búsqueda, salen resultados y aparece un aviso rojo.
 - `interfaz_cambio-perspectiva-3d_01` — Cambio de perspectiva 3D (2.95 s). Una tarjeta plana se abre en 3D en capas (Corte, Subtítulos, Gráficos, Sonido y color).
 - `interfaz_dock-magnetico_01` — Dock magnético (1.4 s). Barra de iconos tipo Mac donde cada icono crece al pasar.
@@ -203,7 +203,7 @@ subtítulos. Ves cada una en `banco/<nombre>/preview.mp4` (o su `poster.jpg`).
 - `cta_boton-siguenos_01` — Botón «Sígueme» (3.03 s). Botón amarillo con icono que entra y se posa, con una línea debajo y un emoji.
 
 **Logo y cierre**
-- `logo_logo-de-particulas_01` — Logo de partículas (1.87 s). Partículas que se juntan y forman el logo «DLB».
+- `logo_logo-de-particulas_01` — Logo de partículas (1.87 s). Partículas que se juntan y forman el logo «CP».
 
 **Pantalla completa**
 - `escena_esfera-etiquetas-orbita_01` — Esfera con etiquetas alrededor (3.6 s · pantalla completa). Escena completa: frase arriba con palabra en cursiva, una esfera con textura dentro de un anillo que brilla, y etiquetas que saltan alrededor una tras otra; destello en negativo y salida con barrido.

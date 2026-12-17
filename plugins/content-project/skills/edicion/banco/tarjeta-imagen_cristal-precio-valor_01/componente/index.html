@@ -3,7 +3,7 @@
 <script>window.BANCO_FONDO = "imagen";</script>
 <script src="../../visor/banco-componente.js"></script>
 <meta charset="utf-8">
-<!-- Medido en la referencia: la tarjeta baja frenando ~0,35 s; los bloques aparecen cada ~0,1 s; al encogerse rebota (back.out) en 0,2 s; el anillo se dibuja en ~0,3 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son DLB. -->
+<!-- Medido en la referencia: la tarjeta baja frenando ~0,35 s; los bloques aparecen cada ~0,1 s; al encogerse rebota (back.out) en 0,2 s; el anillo se dibuja en ~0,3 s. Referencia: reel de yassen_talaat1 (cuadrícula de 4). Solo se copia el movimiento; textos, colores y gráficos son CP. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
 :root { --acento:#F5C53A; --alerta:#FF5A4E; --crema:#F4EDE0; --negro:#0D0B08; --detalle:#9DB9DA; }
@@ -40,7 +40,7 @@ html,body { margin:0; background:transparent; overflow:hidden; }
 function BZ(x1, y1, x2, y2) { return (t) => { if (t <= 0) return 0; if (t >= 1) return 1; let lo = 0, hi = 1, u = t;
   for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const x = 3*(1-u)*(1-u)*u*x1 + 3*(1-u)*u*u*x2 + u*u*u; if (x < t) lo = u; else hi = u; }
   return 3*(1-u)*(1-u)*u*y1 + 3*(1-u)*u*u*y2 + u*u*u; }; }
-const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base DLB (estilos-motion.md)
+const SUAVE = BZ(0.22, 1, 0.36, 1);   // curva base (estilos-motion.md)
 const tl = gsap.timeline({ paused: true });
 // la tarjeta baja frenando con desenfoque (medido ~0,35 s)
 tl.fromTo('#card', { y: -420, filter: 'blur(16px)', opacity: 0 }, { y: 0, filter: 'blur(0px)', opacity: 1, duration: .38, ease: 'power3.out' }, 0);
