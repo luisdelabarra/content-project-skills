@@ -4,6 +4,12 @@ Cada versión nueva se anuncia en Content Project. Para actualizar: «Actualiza 
 GitHub) o descarga el ZIP nuevo de la lección y dáselo a Claude.
 Formato: [versión] · fecha · qué cambia para ti.
 
+## [1.7.2] · 2026-12-17
+### Cambiado
+- **Edición general del curso:** la skill se abre ahora con **/edicion-reels-alumnos** (antes /edicion-reels-cp) y su
+  ZIP es `edicion-reels-alumnos-vX.Y.Z.zip`. Tus ajustes siguen en `~/.edicion-reels-cp/` y el repositorio de GitHub
+  no cambia; al actualizar, Claude renombra la carpeta vieja. La edición Content Project no cambia.
+
 ## [1.7.1] · 2026-12-17
 ### Cambiado
 - **Edición Content Project sin marca CP ni marcas ajenas; vistas previas sobre silueta.** Los textos de muestra

@@ -1,4 +1,4 @@
-"""Funciones compartidas por los pasos de edicion-reels-cp.
+"""Funciones compartidas por los pasos de edicion-reels-alumnos.
 
 Todo lo que toca vídeo o audio pasa por ffmpeg/ffprobe. Los errores que la persona
 o Claude deben corregir se lanzan como `Parada` y el script sale con código 3.

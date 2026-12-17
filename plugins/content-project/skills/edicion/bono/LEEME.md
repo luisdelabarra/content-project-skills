@@ -8,7 +8,7 @@ movimiento: nunca gráficos, logos, música ni textos de otros creadores.
 Copia la carpeta `analizar-animacion` (la de aquí dentro) a tu carpeta de skills, o pídeselo a Claude Code:
 > Copia la carpeta bono/analizar-animacion de mi skill edicion a mi carpeta de skills y prepara lo que necesita.
 
-- Mac: `cp -R ~/.claude/skills/edicion-reels-cp/bono/analizar-animacion ~/.claude/skills/`
+- Mac: `cp -R ~/.claude/skills/edicion-reels-alumnos/bono/analizar-animacion ~/.claude/skills/`
 - Windows (PowerShell): `Copy-Item -Recurse "$env:USERPROFILE\.claude\skills\edicion\bono\analizar-animacion" "$env:USERPROFILE\.claude\skills\"`
 
 Tiene que quedar `.claude/skills/analizar-animacion/SKILL.md`. Cuando actualices la skill principal, vuelve a copiarla

@@ -1444,7 +1444,7 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: transpa
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width={W}, height={H}" />
-<!-- Generado por edicion-reels-cp (pasos/graficos.py). Se puede retocar en HyperFrames Studio. -->
+<!-- Generado por edicion-reels-alumnos (pasos/graficos.py). Se puede retocar en HyperFrames Studio. -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>{css}</style>
 </head>
