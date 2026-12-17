@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Carrusel 3D de tarjetas. Escena 3D hecha con transformaciones 3D de CSS (sin WebGL): se puede saltar a cualquier
+     segundo y renderizar fotograma a fotograma. Colores en variables (los tonos de las caras salen con color-mix).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(1100px 1300px at 50% 42%, #2A2318 0%, var(--negro) 72%);
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.p3 { transform-style: preserve-3d; }
+/* Bloque isométrico: el div es el suelo (ancho × fondo) y --h su altura. Las caras se calculan solas. */
+.bloque { position: absolute; transform-style: preserve-3d; --h: 0px; --c: var(--detalle); }
+.bloque > .c { position: absolute; }
+.bloque > .top { inset: 0; transform: translateZ(var(--h)); background: color-mix(in srgb, var(--c) 82%, white); }
+.bloque > .s { left: 0; width: 100%; height: var(--h); top: calc(100% - var(--h)); transform-origin: 50% 100%; transform: rotateX(-90deg);
+  background: color-mix(in srgb, var(--c) 70%, black); }
+.bloque > .n { left: 0; width: 100%; height: var(--h); top: 0; transform-origin: 50% 0; transform: rotateX(90deg);
+  background: color-mix(in srgb, var(--c) 70%, black); }
+.bloque > .e { top: 0; height: 100%; width: var(--h); left: calc(100% - var(--h)); transform-origin: 100% 50%; transform: rotateY(90deg);
+  background: color-mix(in srgb, var(--c) 48%, black); }
+.bloque > .w { top: 0; height: 100%; width: var(--h); left: 0; transform-origin: 0 50%; transform: rotateY(-90deg);
+  background: color-mix(in srgb, var(--c) 48%, black); }
+/* Etiqueta que flota sobre un bloque mirando a la cámara (deshace el giro isométrico del escenario). */
+.etq3d { position: absolute; left: 50%; top: 50%; white-space: nowrap; text-align: center;
+  transform: translate(-50%, -50%) translateZ(calc(var(--h) + var(--sobre, 90px))) rotateZ(45deg) rotateX(-55deg); }
+#titulo { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 80px; font-weight: 850; letter-spacing: -0.02em; }
+#titulo em { font-style: normal; color: var(--acento); }
+#cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2200px; perspective-origin: 50% 40%; }
+#anillo { position: absolute; left: 310px; top: 640px; width: 460px; height: 620px; transform: translateZ(-560px) rotateY(0deg); }
+.tj { position: absolute; inset: 0; backface-visibility: hidden; }
+.in { position: absolute; inset: 0; border-radius: 40px; padding: 56px 48px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--negro) 70%, white), var(--negro)); border: 2px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.in b { font-size: 150px; font-weight: 900; line-height: 1; color: var(--acento); }
+.in span { font-size: 82px; font-weight: 800; letter-spacing: -0.02em; }
+#piso { position: absolute; left: 140px; top: 1400px; width: 800px; height: 120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.500" data-width="1080" data-height="1920">
+  <div id="titulo">Mi proceso en <em>6 pasos</em></div>
+  <div id="piso"></div>
+  <div id="cam"><div id="anillo" class="p3">
+      <div class="tj" style="transform: rotateY(0deg) translateZ(560px)"><div class="in uno"><b>01</b><span>Idea</span></div></div>
+      <div class="tj" style="transform: rotateY(60deg) translateZ(560px)"><div class="in"><b>02</b><span>Guion</span></div></div>
+      <div class="tj" style="transform: rotateY(120deg) translateZ(560px)"><div class="in"><b>03</b><span>Graba</span></div></div>
+      <div class="tj" style="transform: rotateY(180deg) translateZ(560px)"><div class="in"><b>04</b><span>Edita</span></div></div>
+      <div class="tj" style="transform: rotateY(240deg) translateZ(560px)"><div class="in"><b>05</b><span>Publica</span></div></div>
+      <div class="tj" style="transform: rotateY(300deg) translateZ(560px)"><div class="in"><b>06</b><span>Mide</span></div></div>
+  </div></div>
+</div>
+<script>
+const DUR = 4.5;
+const tl = gsap.timeline({ paused: true });
+// Agrega las 5 caras a cada .bloque (así el HTML queda corto).
+document.querySelectorAll('.bloque').forEach((b) => ['top', 's', 'n', 'e', 'w'].forEach((k) => {
+  const c = document.createElement('div'); c.className = 'c ' + k; b.prepend(c); }));
+tl.fromTo('#titulo', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, .1);
+tl.fromTo('#cam', { opacity: 0 }, { opacity: 1, duration: .4 }, 0);
+tl.fromTo('#anillo', { rotationY: -420, y: 120 }, { rotationY: 0, y: 0, duration: 2.6, ease: 'power3.out' }, 0);
+tl.to('.uno', { scale: 1.1, z: 60, borderColor: 'var(--acento)', boxShadow: '0 30px 80px rgba(0,0,0,.55), 0 0 0 6px var(--acento)', duration: .45, ease: 'back.out(1.8)' }, 2.7);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

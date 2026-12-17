@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Tachado y cambio. Estilo a mano: trazos SVG que se dibujan (pathLength=1) y un temblor de línea que cambia
+     8 veces por segundo (filtro #tiembla). Creada con banco-motion-dlb. Colores en variables. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.mano { font-family: 'Marker Felt', 'Chalkboard SE', 'Bradley Hand', 'Comic Sans MS', cursive; }
+svg.capa { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.trazo { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: url(#tiembla); }
+.sombra { text-shadow: 0 4px 18px rgba(0,0,0,.55); }
+.lin { position: absolute; left: 40px; right: 40px; text-align: center; }
+#antes { top: 1160px; font-size: 70px; font-weight: 700; }
+#ahora { top: 1320px; font-size: 92px; color: var(--acento); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="tiembla" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence id="ruido" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" />
+  <feDisplacementMap in="SourceGraphic" scale="5" /></filter></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.600" data-width="1080" data-height="1920">
+  <div id="antes" class="lin sombra">Publicar todos los días</div>
+  <div id="ahora" class="lin mano sombra">Publicar con un plan</div>
+  <svg class="capa" viewBox="0 0 1080 1920">
+    <path class="trazo tacha" pathLength="1" stroke="var(--alerta)" stroke-width="12" d="M 150 1225 C 300 1185, 420 1255, 560 1210 C 700 1170, 820 1250, 940 1205" />
+    <path class="trazo tacha2" pathLength="1" stroke="var(--alerta)" stroke-width="10" d="M 170 1240 C 400 1205, 690 1265, 920 1222" />
+    <path class="trazo sub" pathLength="1" stroke="var(--texto, #fff)" stroke-width="8" d="M 170 1455 C 420 1440, 680 1447, 910 1436" />
+    <path class="trazo sub" pathLength="1" stroke="var(--texto, #fff)" stroke-width="7" d="M 220 1480 C 450 1468, 660 1474, 870 1464" />
+  </svg>
+</div>
+<script>
+const DUR = 3.6;
+const tl = gsap.timeline({ paused: true });
+const ruido = document.getElementById('ruido');
+// Temblor de línea: la semilla cambia 8 veces por segundo, siempre igual para el mismo segundo (se puede renderizar).
+tl.eventCallback('onUpdate', () => ruido.setAttribute('seed', 1 + (Math.floor(tl.time() * 8) % 6)));
+const dibuja = (sel, ini, dur, ease = 'power1.inOut') => tl.to(sel, { strokeDashoffset: 0, duration: dur, ease }, ini);
+const escribe = (sel, ini, dur) => tl.fromTo(sel, { clipPath: 'inset(-30% 100% -30% -5%)' }, { clipPath: 'inset(-30% -5% -30% -5%)', duration: dur, ease: 'none' }, ini);
+tl.fromTo('#antes', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, .05);
+dibuja('.tacha', .65, .4, 'power1.inOut');
+dibuja('.tacha2', .95, .3, 'power1.inOut');
+tl.to('#antes', { opacity: .55, duration: .3 }, 1.15);
+escribe('#ahora', 1.35, .7);
+tl.set('#ahora', { opacity: 1 }, 1.35);
+tl.to('.sub', { strokeDashoffset: 0, duration: .3, ease: 'power2.out', stagger: .12 }, 2.05);
+tl.to('#antes, #ahora, .capa', { opacity: 0, y: 20, duration: .3, ease: 'power2.in' }, DUR - .4);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

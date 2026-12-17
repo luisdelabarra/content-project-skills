@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Etiquetas de papel pegadas. Estilo collage: papeles con grano, sombra y bordes rasgados; cada pieza «tiembla» a 6 cuadros
+     por segundo como en stop motion (variable --j, siempre igual para el mismo segundo). Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--negro); }
+.mano { font-family: 'Marker Felt', 'Chalkboard SE', 'Bradley Hand', cursive; }
+.pieza { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)) drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.papel { position: relative; transform: rotate(calc(var(--r, 0deg) + var(--j, 0deg))) translate(var(--jx, 0px), 0); }
+.papel { background-image: linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.06)); }
+.cinta { position: absolute; width: 150px; height: 46px; background: rgba(245,236,210,.72); box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 0, 100% 92%, 95% 100%, 90% 90%, 85% 100%, 0 100%); }
+.tag { padding: 22px 40px 22px 78px; font-family: 'American Typewriter', 'Courier New', monospace; font-weight: 700; font-size: 70px;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%); }
+.tag::before { content: ''; position: absolute; left: 40px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%;
+  background: rgba(0,0,0,.55); box-shadow: inset 0 2px 3px rgba(0,0,0,.6); }
+.tag .cinta { left: 50%; top: -20px; margin-left: -60px; width: 120px; transform: rotate(-6deg); }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" />
+  <feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .5 0" /></filter></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.800" data-width="1080" data-height="1920">
+  <div class="pieza" id="t0" style="left:150px;top:1180px"><div class="papel tag" style="--r:-7deg;background:var(--crema)">Gancho<div class="cinta"></div></div></div>
+  <div class="pieza" id="t1" style="left:600px;top:1270px"><div class="papel tag" style="--r:6deg;background:var(--acento)">Valor<div class="cinta"></div></div></div>
+  <div class="pieza" id="t2" style="left:260px;top:1440px"><div class="papel tag" style="--r:-3deg;background:#FBF8F1">Llamado<div class="cinta"></div></div></div>
+</div>
+<script>
+const DUR = 3.8;
+const tl = gsap.timeline({ paused: true });
+// Stop motion: cada papel cambia un poco su giro 6 veces por segundo (determinista: mismo segundo, mismo dibujo).
+const papeles = [...document.querySelectorAll('.papel')];
+const pr = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+tl.eventCallback('onUpdate', () => { const k = Math.floor(tl.time() * 6);
+  papeles.forEach((p, i) => { p.style.setProperty('--j', ((pr(k * 7 + i) - .5) * 1.6).toFixed(2) + 'deg');
+    p.style.setProperty('--jx', ((pr(k * 13 + i * 3) - .5) * 3).toFixed(1) + 'px'); }); });
+const golpe = (sel, ini, desde = {}) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 1.7, y: -30 }, desde),
+  { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: .32, ease: 'back.out(2.2)' }, ini);
+golpe('#t0', .1, { rotation: -18 });
+golpe('#t1', .5, { rotation: 16 });
+golpe('#t2', .9, { rotation: -14 });
+tl.to('.pieza', { opacity: 0, y: 40, duration: .28, ease: 'power2.in', stagger: .06 }, DUR - .45);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

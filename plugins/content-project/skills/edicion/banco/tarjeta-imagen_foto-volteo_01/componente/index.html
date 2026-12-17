@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Foto que se voltea. Movimiento tomado de referencia_thekulveer_01 (16–19 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--negro);
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#cam { position: absolute; inset: 0; perspective: 1800px; }
+#carta { left: 240px; top: 560px; width: 600px; height: 780px; transform-style: preserve-3d; }
+.cara { position: absolute; inset: 0; border-radius: 56px; overflow: hidden; backface-visibility: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.6); border: 4px solid rgba(255,255,255,.12); }
+.cara img { width: 100%; height: 100%; object-fit: cover; }
+#atras { transform: rotateY(180deg); }
+#atras img { filter: grayscale(1) contrast(1.15); }
+#pie { left: 0; right: 0; top: 1420px; text-align: center; font-size: 62px; font-weight: 700; color: var(--acento); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.500" data-width="1080" data-height="1920">
+  <div id="cam"><div class="abs" id="carta"><div class="cara" id="frente"><img src="foto.jpg" alt=""></div><div class="cara" id="atras"><img src="foto.jpg" alt=""></div></div></div>
+  <div class="abs" id="pie">Así empezó todo</div>
+</div>
+<script>
+const DUR = 4.5;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+tl.fromTo('#carta', { rotationY: -100, rotationZ: -12, x: -300, opacity: 0 }, { rotationY: -10, rotationZ: -3, x: 0, opacity: 1, duration: .9, ease: 'power3.out' }, .1);
+// Volteo de 180° en 0,8 s (power2.inOut) con un leve salto hacia la cámara.
+tl.to('#carta', { rotationY: 170, rotationZ: 3, duration: .8, ease: 'power2.inOut' }, 1.5);
+tl.to('#carta', { keyframes: { z: [0, 160, 0] }, duration: .8, ease: 'power2.inOut' }, 1.5);
+tl.to('#carta', { rotationY: 180, rotationZ: 0, duration: DUR - 2.3, ease: 'sine.out' }, 2.3);
+tl.fromTo('#pie', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .9, ease: 'steps(16)' }, 2.5);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

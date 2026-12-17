@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Lupa que revela la palabra. Movimiento tomado de referencia_solution-wagon_01 (2–3,5 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#tarj { left: 140px; top: 1110px; width: 800px; height: 300px; border-radius: 34px; background: var(--crema); box-shadow: 0 20px 50px rgba(0,0,0,.45); overflow: hidden; }
+.w { position: absolute; inset: 0; display: grid; place-items: center; font-size: 150px; font-weight: 900; letter-spacing: -0.03em; color: var(--negro); }
+#borr { filter: blur(9px); opacity: .35; }
+#nit { clip-path: circle(0px at 0px 150px); transform: scale(1.18); }
+#lupa { left: 0; top: 1090px; width: 420px; height: 420px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.400" data-width="1080" data-height="1920">
+  <div class="abs" id="tarj"><div class="w" id="borr">Claridad</div><div class="w" id="nit">Claridad</div></div>
+  <svg class="abs" id="lupa" viewBox="0 0 420 420"><circle cx="170" cy="170" r="140" fill="rgba(255,255,255,.08)" stroke="var(--negro)" stroke-width="18"/>
+    <circle cx="170" cy="170" r="140" fill="none" stroke="var(--acento)" stroke-width="6"/>
+    <path d="M272 272 L390 390" stroke="var(--negro)" stroke-width="34" stroke-linecap="round"/></svg>
+</div>
+<script>
+const DUR = 3.4;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+// La lupa cruza de derecha a izquierda en 1,4 s (power2.inOut); el lente (radio 140) recorta la palabra nítida.
+const lupa = { x: 1000 };
+// Centro del lente en pantalla = lupa.x; dentro de la palabra escalada (1,18 desde su centro 400,150) se corrige la escala.
+const pinta = () => { gsap.set('#lupa', { x: lupa.x - 170 });
+  gsap.set('#nit', { clipPath: `circle(${(140 / 1.18).toFixed(1)}px at ${(400 + (lupa.x - 140 - 400) / 1.18).toFixed(1)}px 150px)` }); };
+tl.fromTo('#tarj', { opacity: 0, y: 40, scale: .95 }, { opacity: 1, y: 0, scale: 1, duration: .4, ease: 'power3.out' }, .05);
+tl.fromTo('#lupa', { opacity: 0 }, { opacity: 1, duration: .2 }, .35);
+tl.fromTo(lupa, { x: 1000 }, { x: 260, duration: 1.4, ease: 'power2.inOut', onUpdate: pinta }, .35);
+tl.to(lupa, { x: -260, duration: .6, ease: 'power2.in', onUpdate: pinta }, 1.75);
+tl.to('#borr', { filter: 'blur(0px)', opacity: 1, duration: .45, ease: 'power2.out' }, 2.05);
+tl.to('#tarj', { opacity: 0, y: 30, duration: .3, ease: 'power2.in' }, DUR - .35);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

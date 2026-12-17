@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Hoja de papel rasgada. Estilo collage: papeles con grano, sombra y bordes rasgados; cada pieza «tiembla» a 6 cuadros
+     por segundo como en stop motion (variable --j, siempre igual para el mismo segundo). Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--negro); }
+.mano { font-family: 'Marker Felt', 'Chalkboard SE', 'Bradley Hand', cursive; }
+.pieza { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)) drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.papel { position: relative; transform: rotate(calc(var(--r, 0deg) + var(--j, 0deg))) translate(var(--jx, 0px), 0); }
+.papel { background-image: linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.06)); }
+.cinta { position: absolute; width: 150px; height: 46px; background: rgba(245,236,210,.72); box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 0, 100% 92%, 95% 100%, 90% 90%, 85% 100%, 0 100%); }
+.hoja { position: absolute; left: -40px; width: 1160px; height: 2400px; top: 0; }
+#tira { background: var(--acento); clip-path: polygon(0.0% 0.36%, 2.5% 1.54%, 5.0% 0.20%, 7.5% 1.13%, 10.0% 0.14%, 12.5% 0.40%, 15.0% 1.60%, 17.5% 0.34%, 20.0% 1.03%, 22.5% 0.73%, 25.0% 0.73%, 27.5% 0.79%, 30.0% 0.31%, 32.5% 1.33%, 35.0% 0.14%, 37.5% 0.37%, 40.0% 0.03%, 42.5% 0.43%, 45.0% 0.65%, 47.5% 1.44%, 50.0% 0.61%, 52.5% 0.18%, 55.0% 0.41%, 57.5% 1.59%, 60.0% 0.10%, 62.5% 0.99%, 65.0% 0.60%, 67.5% 1.06%, 70.0% 0.54%, 72.5% 1.11%, 75.0% 0.80%, 77.5% 1.04%, 80.0% 1.44%, 82.5% 0.93%, 85.0% 0.23%, 87.5% 0.10%, 90.0% 1.51%, 92.5% 0.78%, 95.0% 0.31%, 97.5% 1.51%, 100.0% 0.93%, 100.0% 98.83%, 97.5% 98.59%, 95.0% 99.54%, 92.5% 99.43%, 90.0% 98.60%, 87.5% 99.78%, 85.0% 98.78%, 82.5% 99.84%, 80.0% 98.90%, 77.5% 98.88%, 75.0% 98.48%, 72.5% 98.65%, 70.0% 99.19%, 67.5% 99.68%, 65.0% 99.76%, 62.5% 99.15%, 60.0% 99.18%, 57.5% 99.89%, 55.0% 98.55%, 52.5% 99.19%, 50.0% 98.88%, 47.5% 99.65%, 45.0% 99.61%, 42.5% 99.98%, 40.0% 99.45%, 37.5% 99.57%, 35.0% 99.32%, 32.5% 99.40%, 30.0% 98.67%, 27.5% 98.57%, 25.0% 99.72%, 22.5% 99.37%, 20.0% 99.73%, 17.5% 98.94%, 15.0% 98.44%, 12.5% 99.68%, 10.0% 98.77%, 7.5% 99.52%, 5.0% 99.98%, 2.5% 98.78%, 0.0% 99.45%); }
+#hoja { background: var(--crema); clip-path: polygon(0.0% 0.74%, 2.5% 0.60%, 5.0% 0.22%, 7.5% 1.39%, 10.0% 0.01%, 12.5% 0.80%, 15.0% 1.44%, 17.5% 0.13%, 20.0% 0.89%, 22.5% 0.99%, 25.0% 0.07%, 27.5% 0.61%, 30.0% 1.13%, 32.5% 0.72%, 35.0% 1.16%, 37.5% 0.25%, 40.0% 0.38%, 42.5% 0.18%, 45.0% 0.81%, 47.5% 1.48%, 50.0% 0.94%, 52.5% 1.24%, 55.0% 0.61%, 57.5% 1.19%, 60.0% 0.16%, 62.5% 0.47%, 65.0% 1.08%, 67.5% 1.16%, 70.0% 0.67%, 72.5% 0.14%, 75.0% 0.43%, 77.5% 0.34%, 80.0% 0.45%, 82.5% 1.30%, 85.0% 0.32%, 87.5% 1.42%, 90.0% 1.41%, 92.5% 0.09%, 95.0% 0.61%, 97.5% 0.79%, 100.0% 0.04%, 100.0% 99.32%, 97.5% 98.55%, 95.0% 99.82%, 92.5% 99.05%, 90.0% 99.81%, 87.5% 99.07%, 85.0% 98.57%, 82.5% 99.68%, 80.0% 99.99%, 77.5% 99.87%, 75.0% 99.14%, 72.5% 99.97%, 70.0% 99.86%, 67.5% 99.21%, 65.0% 98.53%, 62.5% 99.33%, 60.0% 99.36%, 57.5% 98.98%, 55.0% 99.85%, 52.5% 99.07%, 50.0% 99.72%, 47.5% 99.03%, 45.0% 98.47%, 42.5% 99.91%, 40.0% 99.11%, 37.5% 99.03%, 35.0% 99.76%, 32.5% 99.57%, 30.0% 98.41%, 27.5% 98.40%, 25.0% 99.81%, 22.5% 98.87%, 20.0% 98.48%, 17.5% 99.62%, 15.0% 99.02%, 12.5% 99.93%, 10.0% 99.41%, 7.5% 98.92%, 5.0% 99.06%, 2.5% 98.76%, 0.0% 99.86%); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" />
+  <feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .5 0" /></filter></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="1.000" data-width="1080" data-height="1920">
+  <div class="hoja" id="tira"></div>
+  <div class="hoja" id="hoja"></div>
+</div>
+<script>
+const DUR = 1.0;
+const tl = gsap.timeline({ paused: true });
+// Stop motion: cada papel cambia un poco su giro 6 veces por segundo (determinista: mismo segundo, mismo dibujo).
+const papeles = [...document.querySelectorAll('.papel')];
+const pr = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+tl.eventCallback('onUpdate', () => { const k = Math.floor(tl.time() * 6);
+  papeles.forEach((p, i) => { p.style.setProperty('--j', ((pr(k * 7 + i) - .5) * 1.6).toFixed(2) + 'deg');
+    p.style.setProperty('--jx', ((pr(k * 13 + i * 3) - .5) * 3).toFixed(1) + 'px'); }); });
+const golpe = (sel, ini, desde = {}) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 1.7, y: -30 }, desde),
+  { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: .32, ease: 'back.out(2.2)' }, ini);
+// La hoja (2400 px de alto, bordes rasgados de ~40 px) tapa todo el cuadro entre y = -440 y y = -40. Corte en 0,5 s.
+tl.fromTo('#tira', { y: 1960 }, { y: -240, duration: .46, ease: 'power3.in' }, 0);
+tl.fromTo('#hoja', { y: 1960 }, { y: -240, duration: .46, ease: 'power3.in' }, .04);
+tl.to('#tira', { y: -2450, duration: .46, ease: 'power3.out' }, .5);
+tl.to('#hoja', { y: -2450, duration: .46, ease: 'power3.out' }, .52);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

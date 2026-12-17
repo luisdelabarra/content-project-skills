@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Intercambio entre dos objetos. Movimiento tomado de referencia_earnedits_05 (15,5–18,8 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(1200px 1500px at 50% 40%, #FBF8F1 0%, var(--crema) 70%);
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#root { color: var(--negro); }
+#titulo { left: 0; right: 0; top: 420px; text-align: center; font-size: 76px; font-style: italic; }
+.obj { top: 780px; width: 260px; height: 400px; }
+#tel { left: 150px; border-radius: 46px; background: var(--negro); padding: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+#tel i { display: block; height: 100%; border-radius: 34px; background: linear-gradient(160deg, var(--acento), var(--alerta)); }
+#tar { left: 670px; top: 870px; width: 300px; height: 190px; border-radius: 22px; background: linear-gradient(135deg, var(--detalle), #4A6E99);
+  box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+#tar::before { content: ''; position: absolute; left: 30px; top: 50px; width: 54px; height: 40px; border-radius: 8px; background: var(--acento); }
+#tar::after { content: ''; position: absolute; left: 30px; bottom: 34px; width: 170px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.7); }
+#flechas { left: 440px; top: 880px; width: 200px; height: 200px; }
+.etq { top: 1290px; width: 360px; text-align: center; font-size: 44px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.500" data-width="1080" data-height="1920">
+  <div class="abs serif" id="titulo">Pagas con lo que tienes</div>
+  <div class="abs obj" id="tel"><i></i></div>
+  <div class="abs" id="tar"></div>
+  <svg class="abs" id="flechas" viewBox="0 0 100 100"><g fill="none" stroke="var(--negro)" stroke-width="7" stroke-linecap="round">
+    <path d="M78 38 A30 30 0 0 0 24 40"/><path d="M22 62 A30 30 0 0 0 76 60"/></g>
+    <g fill="var(--negro)"><path d="M14 30 L30 46 L34 26 Z"/><path d="M86 70 L70 54 L66 74 Z"/></g></svg>
+  <div class="abs etq" id="e1" style="left:100px">Teléfono</div><div class="abs etq" id="e2" style="left:640px">Tarjeta</div>
+</div>
+<script>
+const DUR = 4.5;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+tl.fromTo('#titulo', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, .1);
+tl.fromTo('#tel', { x: -500, rotation: -14 }, { x: 0, rotation: -4, duration: .7, ease: 'power3.out' }, .3);
+tl.fromTo('#tar', { x: 500, rotation: 18 }, { x: 0, rotation: 6, duration: .7, ease: 'power3.out' }, .45);
+tl.fromTo('#flechas', { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2)' }, 1.0);
+tl.fromTo('#flechas', { rotation: 0 }, { rotation: 540, duration: DUR - 1.0, ease: 'power1.inOut' }, 1.0);
+tl.fromTo(['#e1', '#e2'], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .35, stagger: .1 }, 1.1);
+// Cambian de lugar en arco (1,0 s, power3.inOut): uno pasa por arriba y el otro por abajo.
+tl.to('#tel', { keyframes: { x: [0, 260, 520], y: [0, -220, 0] }, rotation: 4, duration: 1.0, ease: 'power3.inOut' }, 2.2);
+tl.to('#tar', { keyframes: { x: [0, -260, -520], y: [0, 200, 0] }, rotation: -6, duration: 1.0, ease: 'power3.inOut' }, 2.2);
+tl.to(['#e1', '#e2'], { opacity: 0, duration: .2 }, 2.15);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

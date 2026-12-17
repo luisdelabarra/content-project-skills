@@ -4,6 +4,15 @@ Cada versión nueva se anuncia en Content Project. Para actualizar: «Actualiza 
 GitHub) o descarga el ZIP nuevo de la lección y dáselo a Claude.
 Formato: [versión] · fecha · qué cambia para ti.
 
+## [1.7.0] · 2026-12-17
+### Nuevo
+- **75 animaciones en el banco (47 nuevas).** Llegan familias nuevas: dibujado a mano (checklist, círculo, flecha con
+  nota, tachado y cambio, pizarra), collage y papel (titular de recortes, foto con cinta, etiquetas pegadas, periódico),
+  escenas 3D (cubo de palabras, escalera isométrica, carrusel de tarjetas, barras 3D, teléfono flotante), rótulos
+  (nombre y cargo, @ de redes, fuente de un dato) y transiciones (barrido diagonal, iris, persianas, papel rasgado),
+  y más ganchos, textos en movimiento, palabras destacadas, datos, listas, tarjetas y escenas. Las ves en
+  `references/banco.md` y en `banco/<nombre>/preview.mp4`.
+
 ## [1.6.4] · 2026-12-16
 ### Arreglado
 - **Animaciones en equipos con poca memoria:** el render de gráficos metía entera la fuente de emojis de Apple

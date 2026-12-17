@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Palabra de golpe con aberración. Movimiento tomado de referencia_earnedits_04 (7,6–8,5 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#caja { left: 0; right: 0; top: 1120px; height: 300px; }
+.cap { position: absolute; inset: 0; text-align: center; font-size: 230px; font-weight: 900; letter-spacing: -0.03em; line-height: 300px; }
+#r { color: var(--alerta); mix-blend-mode: screen; } #b { color: var(--detalle); mix-blend-mode: screen; }
+#w { color: var(--crema); text-shadow: 0 10px 30px rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.800" data-width="1080" data-height="1920">
+  <div class="abs" id="caja"><div class="cap" id="r">NUNCA</div><div class="cap" id="b">NUNCA</div><div class="cap" id="w">NUNCA</div></div>
+</div>
+<script>
+const DUR = 2.8;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+// Golpe: escala 2,4 → 1 en 0,18 s (power4.in), sacudida de 0,3 s y canales de color que se juntan.
+tl.fromTo('#caja', { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .18, ease: 'power4.in' }, .1);
+tl.fromTo('#r', { x: -40, y: 6 }, { x: -4, y: 0, duration: .5, ease: 'power3.out' }, .28);
+tl.fromTo('#b', { x: 40, y: -6 }, { x: 4, y: 0, duration: .5, ease: 'power3.out' }, .28);
+[[18, -10], [-14, 8], [9, -5], [-5, 3], [0, 0]].forEach(([x, y], i) => tl.to('#caja', { x, y, duration: .06, ease: 'none' }, .28 + i * .06));
+tl.to('#w', { opacity: .25, duration: .04 }, 1.3); tl.to('#w', { opacity: 1, duration: .04 }, 1.36);
+tl.fromTo(['#r', '#b'], { opacity: 1 }, { opacity: .55, duration: .4 }, 1.4);
+tl.to('#caja', { opacity: 0, scale: .9, filter: 'blur(10px)', duration: .25, ease: 'power2.in' }, DUR - .3);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

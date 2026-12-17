@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Cifra con íconos alrededor. Movimiento tomado de referencia_earnedits_03 (12,7–14 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(1100px 1300px at 50% 42%, #2A2318 0%, var(--negro) 72%);
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#centro { left: 0; right: 0; top: 860px; text-align: center; }
+#cifra { font-size: 170px; font-weight: 900; line-height: 1; color: var(--acento); font-variant-numeric: tabular-nums; }
+#txt { font-size: 56px; font-weight: 700; margin-top: 10px; }
+.ico { position: absolute; border-radius: 22%; background: var(--c); box-shadow: 0 10px 26px rgba(0,0,0,.45), inset 0 -6px 0 rgba(0,0,0,.18); }
+.ico::after { content: ''; position: absolute; inset: 28%; border-radius: 30%; background: rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.200" data-width="1080" data-height="1920">
+  <div class="ico" style="left:819px;top:877px;width:66px;height:66px;--c:var(--acento)" data-dx="60" data-dy="-8"></div><div class="ico" style="left:801px;top:1107px;width:56px;height:56px;--c:var(--alerta)" data-dx="56" data-dy="30"></div><div class="ico" style="left:820px;top:1359px;width:56px;height:56px;--c:var(--detalle)" data-dx="44" data-dy="54"></div><div class="ico" style="left:686px;top:1413px;width:66px;height:66px;--c:var(--crema)" data-dx="29" data-dy="70"></div><div class="ico" style="left:462px;top:1534px;width:66px;height:66px;--c:#6FCF97" data-dx="-7" data-dy="80"></div><div class="ico" style="left:386px;top:1529px;width:76px;height:76px;--c:#B08CFF" data-dx="-16" data-dy="77"></div><div class="ico" style="left:193px;top:1305px;width:56px;height:56px;--c:var(--acento)" data-dx="-47" data-dy="49"></div><div class="ico" style="left:210px;top:1177px;width:76px;height:76px;--c:var(--alerta)" data-dx="-52" data-dy="40"></div><div class="ico" style="left:104px;top:814px;width:66px;height:66px;--c:var(--detalle)" data-dx="-59" data-dy="-15"></div><div class="ico" style="left:133px;top:794px;width:76px;height:76px;--c:var(--crema)" data-dx="-58" data-dy="-18"></div><div class="ico" style="left:267px;top:596px;width:56px;height:56px;--c:#6FCF97" data-dx="-44" data-dy="-54"></div><div class="ico" style="left:380px;top:492px;width:76px;height:76px;--c:#B08CFF" data-dx="-24" data-dy="-74"></div><div class="ico" style="left:548px;top:480px;width:66px;height:66px;--c:var(--acento)" data-dx="8" data-dy="-79"></div><div class="ico" style="left:672px;top:354px;width:76px;height:76px;--c:var(--alerta)" data-dx="25" data-dy="-73"></div><div class="ico" style="left:726px;top:507px;width:66px;height:66px;--c:var(--detalle)" data-dx="37" data-dy="-63"></div><div class="ico" style="left:800px;top:730px;width:66px;height:66px;--c:var(--crema)" data-dx="55" data-dy="-33"></div>
+  <div class="abs" id="centro"><div id="cifra" data-valor="400">0</div><div id="txt">herramientas en una</div></div>
+</div>
+<script>
+const DUR = 4.2;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+// Íconos: brotan (back.out(2.4) 0,3 s) en orden al azar entre 0,4 y 2 s y se alejan despacio. Cifra: cuenta en 1,6 s.
+const cifra = document.getElementById('cifra'), o = { n: 0 }, V = +cifra.dataset.valor;
+tl.fromTo('#centro', { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .4, ease: 'power3.out' }, .1);
+tl.fromTo(o, { n: 0 }, { n: V, duration: 1.6, ease: 'power2.out', onUpdate: () => { cifra.textContent = Math.round(o.n); } }, .3);
+gsap.utils.toArray('.ico').forEach((e) => {
+  const t = .4 + azar() * 1.6;
+  tl.fromTo(e, { scale: 0, rotation: (azar() - .5) * 60 }, { scale: 1, rotation: (azar() - .5) * 16, duration: .3, ease: 'back.out(2.4)' }, t);
+  tl.to(e, { x: +e.dataset.dx, y: +e.dataset.dy, duration: DUR - t, ease: 'none' }, t);
+});
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

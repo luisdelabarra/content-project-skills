@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Palabra rodeada a mano. Estilo a mano: trazos SVG que se dibujan (pathLength=1) y un temblor de línea que cambia
+     8 veces por segundo (filtro #tiembla). Creada con banco-motion-dlb. Colores en variables. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.mano { font-family: 'Marker Felt', 'Chalkboard SE', 'Bradley Hand', 'Comic Sans MS', cursive; }
+svg.capa { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+.trazo { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: url(#tiembla); }
+.sombra { text-shadow: 0 4px 18px rgba(0,0,0,.55); }
+#txt { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; }
+#frase { font-size: 54px; font-weight: 700; }
+#palabra { font-size: 132px; line-height: 1.15; margin-top: 6px; color: var(--texto, #fff); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="tiembla" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence id="ruido" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1" />
+  <feDisplacementMap in="SourceGraphic" scale="5" /></filter></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.200" data-width="1080" data-height="1920">
+  <div id="txt" class="sombra">
+    <div id="frase">Lo que nadie te dice:</div>
+    <div id="palabra" class="mano">CONSTANCIA</div>
+  </div>
+  <svg class="capa" viewBox="0 0 1080 1920">
+    <path class="trazo ovalo" pathLength="1" stroke="var(--acento)" stroke-width="10"
+      d="M 170 1330 C 150 1230, 470 1205, 700 1215 C 960 1228, 990 1370, 720 1405 C 470 1435, 150 1420, 120 1330 C 105 1265, 240 1228, 360 1220" />
+    <path class="trazo rayita" pathLength="1" stroke="var(--acento)" stroke-width="9" d="M 930 1225 L 975 1180" />
+    <path class="trazo rayita" pathLength="1" stroke="var(--acento)" stroke-width="9" d="M 955 1260 L 1015 1248" />
+    <path class="trazo rayita" pathLength="1" stroke="var(--acento)" stroke-width="9" d="M 895 1200 L 905 1150" />
+  </svg>
+</div>
+<script>
+const DUR = 3.2;
+const tl = gsap.timeline({ paused: true });
+const ruido = document.getElementById('ruido');
+// Temblor de línea: la semilla cambia 8 veces por segundo, siempre igual para el mismo segundo (se puede renderizar).
+tl.eventCallback('onUpdate', () => ruido.setAttribute('seed', 1 + (Math.floor(tl.time() * 8) % 6)));
+const dibuja = (sel, ini, dur, ease = 'power1.inOut') => tl.to(sel, { strokeDashoffset: 0, duration: dur, ease }, ini);
+const escribe = (sel, ini, dur) => tl.fromTo(sel, { clipPath: 'inset(-30% 100% -30% -5%)' }, { clipPath: 'inset(-30% -5% -30% -5%)', duration: dur, ease: 'none' }, ini);
+tl.fromTo('#frase', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out' }, .05);
+tl.fromTo('#palabra', { opacity: 0, scale: .85 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(1.7)' }, .25);
+dibuja('.ovalo', .7, .75, 'power2.inOut');
+tl.to('.rayita', { strokeDashoffset: 0, duration: .16, ease: 'power2.out', stagger: .08 }, 1.4);
+tl.to('#txt, .capa', { opacity: 0, y: 20, duration: .3, ease: 'power2.in' }, DUR - .4);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

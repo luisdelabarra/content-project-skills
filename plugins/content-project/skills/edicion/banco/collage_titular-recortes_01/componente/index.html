@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Titular de recortes. Estilo collage: papeles con grano, sombra y bordes rasgados; cada pieza «tiembla» a 6 cuadros
+     por segundo como en stop motion (variable --j, siempre igual para el mismo segundo). Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--negro); }
+.mano { font-family: 'Marker Felt', 'Chalkboard SE', 'Bradley Hand', cursive; }
+.pieza { position: absolute; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)) drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.papel { position: relative; transform: rotate(calc(var(--r, 0deg) + var(--j, 0deg))) translate(var(--jx, 0px), 0); }
+.papel { background-image: linear-gradient(160deg, rgba(255,255,255,.10), rgba(0,0,0,.06)); }
+.cinta { position: absolute; width: 150px; height: 46px; background: rgba(245,236,210,.72); box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 0, 100% 92%, 95% 100%, 90% 90%, 85% 100%, 0 100%); }
+#fila { position: absolute; left: 60px; right: 60px; top: 1170px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 22px; }
+#fila .pieza { position: relative; }
+.w { padding: 14px 30px 18px; line-height: 1; }
+#w1 { --r: -4deg; background: var(--crema); font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 104px; clip-path: polygon(0.0% 0.81%, 5.6% 5.08%, 11.1% 4.58%, 16.7% 1.53%, 22.2% 2.97%, 27.8% 2.70%, 33.3% 3.91%, 38.9% 4.73%, 44.4% 0.56%, 50.0% 0.17%, 55.6% 5.01%, 61.1% 2.60%, 66.7% 4.57%, 72.2% 0.01%, 77.8% 2.67%, 83.3% 4.33%, 88.9% 1.37%, 94.4% 5.67%, 100.0% 5.41%, 100.0% 99.82%, 94.4% 99.85%, 88.9% 96.75%, 83.3% 94.37%, 77.8% 97.71%, 72.2% 98.70%, 66.7% 97.47%, 61.1% 99.83%, 55.6% 98.67%, 50.0% 97.37%, 44.4% 97.03%, 38.9% 98.60%, 33.3% 98.61%, 27.8% 98.69%, 22.2% 97.24%, 16.7% 98.26%, 11.1% 99.87%, 5.6% 94.97%, 0.0% 96.66%); }
+#w2 { --r: 3deg; background: var(--acento); font-family: Impact, 'Arial Black', sans-serif; font-size: 124px; letter-spacing: .02em; clip-path: polygon(0.0% 5.74%, 5.6% 5.69%, 11.1% 0.34%, 16.7% 0.51%, 22.2% 5.01%, 27.8% 4.42%, 33.3% 4.02%, 38.9% 1.85%, 44.4% 3.64%, 50.0% 3.64%, 55.6% 3.49%, 61.1% 0.95%, 66.7% 2.58%, 72.2% 2.36%, 77.8% 4.34%, 83.3% 5.97%, 88.9% 5.70%, 94.4% 3.27%, 100.0% 2.67%, 100.0% 98.39%, 94.4% 99.78%, 88.9% 99.84%, 83.3% 97.21%, 77.8% 98.09%, 72.2% 97.72%, 66.7% 94.65%, 61.1% 96.85%, 55.6% 96.64%, 50.0% 98.58%, 44.4% 99.86%, 38.9% 98.05%, 33.3% 99.18%, 27.8% 96.94%, 22.2% 94.01%, 16.7% 95.95%, 11.1% 98.91%, 5.6% 94.64%, 0.0% 95.22%); }
+#w3 { --r: -2deg; background: var(--negro); color: var(--crema); font-family: 'American Typewriter', 'Courier New', monospace; font-weight: 700; font-size: 110px; clip-path: polygon(0.0% 1.43%, 5.6% 3.27%, 11.1% 2.22%, 16.7% 3.62%, 22.2% 3.75%, 27.8% 0.39%, 33.3% 0.08%, 38.9% 5.02%, 44.4% 1.56%, 50.0% 1.41%, 55.6% 5.97%, 61.1% 2.82%, 66.7% 5.02%, 72.2% 2.86%, 77.8% 3.83%, 83.3% 0.90%, 88.9% 3.81%, 94.4% 5.21%, 100.0% 3.14%, 100.0% 95.55%, 94.4% 95.97%, 88.9% 99.62%, 83.3% 95.45%, 77.8% 96.45%, 72.2% 98.19%, 66.7% 99.81%, 61.1% 94.81%, 55.6% 97.16%, 50.0% 95.69%, 44.4% 94.73%, 38.9% 95.72%, 33.3% 94.47%, 27.8% 97.63%, 22.2% 95.19%, 16.7% 97.33%, 11.1% 94.39%, 5.6% 94.73%, 0.0% 99.42%); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" />
+  <feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .5 0" /></filter></svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.200" data-width="1080" data-height="1920">
+  <div id="fila">
+    <div class="pieza" id="p1"><div class="papel w" id="w1">ESTO</div></div>
+    <div class="pieza" id="p2"><div class="papel w" id="w2">CAMBIA</div></div>
+    <div class="pieza" id="p3"><div class="papel w" id="w3">TODO</div></div>
+  </div>
+</div>
+<script>
+const DUR = 3.2;
+const tl = gsap.timeline({ paused: true });
+// Stop motion: cada papel cambia un poco su giro 6 veces por segundo (determinista: mismo segundo, mismo dibujo).
+const papeles = [...document.querySelectorAll('.papel')];
+const pr = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+tl.eventCallback('onUpdate', () => { const k = Math.floor(tl.time() * 6);
+  papeles.forEach((p, i) => { p.style.setProperty('--j', ((pr(k * 7 + i) - .5) * 1.6).toFixed(2) + 'deg');
+    p.style.setProperty('--jx', ((pr(k * 13 + i * 3) - .5) * 3).toFixed(1) + 'px'); }); });
+const golpe = (sel, ini, desde = {}) => tl.fromTo(sel, Object.assign({ opacity: 0, scale: 1.7, y: -30 }, desde),
+  { opacity: 1, scale: 1, y: 0, x: 0, rotation: 0, duration: .32, ease: 'back.out(2.2)' }, ini);
+golpe('#p1', .1, { rotation: -14 });
+golpe('#p2', .42, { rotation: 12 });
+golpe('#p3', .74, { rotation: -10 });
+tl.to('#fila', { opacity: 0, y: 30, duration: .3, ease: 'power2.in' }, DUR - .4);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · @ de redes que se escribe. Creada con banco-motion-dlb. Colores en variables; fondo transparente. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+#pill { position: absolute; left: 50%; top: 1360px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px;
+  padding: 18px 40px 18px 18px; border-radius: 999px; background: rgba(13,11,8,.62); border: 1.5px solid rgba(245,197,58,.35);
+  backdrop-filter: blur(18px); box-shadow: 0 18px 50px rgba(0,0,0,.35); white-space: nowrap; }
+#arroba { width: 92px; height: 92px; border-radius: 50%; background: var(--acento); color: var(--negro);
+  display: grid; place-items: center; font-size: 58px; font-weight: 900; line-height: 1; padding-bottom: 6px; }
+#txt { position: relative; font-size: 64px; font-weight: 800; letter-spacing: -0.01em; }
+#txt span { display: inline-block; }
+#sub { position: absolute; left: 0; bottom: -10px; height: 6px; width: 100%; border-radius: 3px; background: var(--acento); transform-origin: 0 50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.500" data-width="1080" data-height="1920">
+  <div id="pill">
+    <div id="arroba">@</div>
+    <div id="txt"><span id="handle">luisdlb</span><div id="sub"></div></div>
+  </div>
+</div>
+<script>
+const DUR = 3.5;
+const tl = gsap.timeline({ paused: true });
+// El usuario se «escribe» descubriéndose a saltos (así el texto sigue siendo editable en el visor).
+tl.fromTo('#pill', { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, 0.05);
+tl.fromTo('#arroba', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.55, ease: 'back.out(2)' }, 0.15);
+tl.fromTo('#handle', { clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% 0% -20% 0)', duration: 0.5, ease: 'steps(9)' }, 0.45);
+tl.fromTo('#sub', { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: 'power3.inOut' }, 0.95);
+tl.to('#pill', { opacity: 0, y: 30, scale: .95, duration: 0.35, ease: 'power2.in' }, DUR - 0.45);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

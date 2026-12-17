@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "original";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Ondas con etiquetas. Movimiento tomado de referencia_earnedits_06 (21–22,5 s) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: radial-gradient(1100px 1300px at 50% 42%, #2A2318 0%, var(--negro) 72%);
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+.onda { left: 540px; top: 900px; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; border: 5px solid color-mix(in srgb, var(--acento) 70%, transparent); }
+#nucleo { left: 510px; top: 870px; width: 60px; height: 60px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 40px var(--acento); }
+.tag { padding: 18px 34px; border-radius: 16px; background: var(--acento); color: var(--negro); font-size: 56px; font-weight: 800;
+  box-shadow: 0 16px 34px rgba(0,0,0,.45); border: 3px solid rgba(255,255,255,.6); }
+#titulo { left: 0; right: 0; top: 330px; text-align: center; font-size: 74px; font-weight: 850; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.200" data-width="1080" data-height="1920">
+  <div class="abs" id="titulo">Una sola idea</div>
+  <div class="abs onda"></div><div class="abs onda"></div><div class="abs onda"></div><div class="abs onda"></div>
+  <div class="abs" id="nucleo"></div>
+  <div class="abs tag" style="left:330px;top:1160px">Instagram</div>
+  <div class="abs tag" style="left:420px;top:1290px">TikTok</div>
+  <div class="abs tag" style="left:520px;top:1420px">YouTube</div>
+</div>
+<script>
+const DUR = 4.2;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+tl.fromTo('#titulo', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: .45, ease: 'power3.out' }, .1);
+tl.fromTo('#nucleo', { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.5)' }, .2);
+// Ondas: cada una crece 0 → 1 en 1,6 s y se apaga; salen cada 0,4 s, sin parar.
+gsap.set('.onda', { scale: 0, opacity: 0 });
+gsap.utils.toArray('.onda').forEach((o, i) => {
+  for (let t = .3 + i * .4; t < DUR; t += 1.6) tl.fromTo(o, { scale: 0, opacity: .9 }, { scale: 1, opacity: 0, duration: 1.6, ease: 'power1.out', immediateRender: false }, t);
+});
+tl.fromTo('.tag', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .38, ease: 'back.out(2.2)', stagger: .45 }, 1.0);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<script>window.BANCO_FONDO = "imagen";</script>
+<script src="../../visor/banco-componente.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Banco DLB · Círculo que crece con etiqueta. Movimiento tomado de referencia_uzerve_01 (0,4–2,6 s, medida con analizar-animacion) (solo tiempos y curvas; gráficos, textos y colores son DLB).
+     Creada con banco-motion-dlb. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent;
+  font-family: 'SF Pro Display', 'Inter', system-ui, sans-serif; color: var(--texto, #fff); }
+.abs { position: absolute; }
+.serif { font-family: 'Bodoni 72', 'Didot', Georgia, serif; }
+.cursiva { font-family: 'Snell Roundhand', 'Bodoni 72', cursive; }
+#circ { left: 120px; top: 1060px; width: 400px; height: 400px; border-radius: 50%; overflow: hidden; background: var(--acento); border: 8px solid var(--acento);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+#circ img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; }
+#e1 { left: 560px; top: 1170px; font-size: 56px; font-weight: 500; color: var(--crema); text-shadow: 0 4px 16px rgba(0,0,0,.6); }
+#e2 { left: 560px; top: 1230px; font-size: 104px; font-weight: 900; letter-spacing: -0.02em; color: var(--crema); text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+#traz { left: 540px; top: 1340px; width: 420px; height: 70px; overflow: visible; }
+#traz path { fill: none; stroke: var(--acento); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3.600" data-width="1080" data-height="1920">
+  <div class="abs" id="circ"><img src="foto.jpg" alt=""></div>
+  <div class="abs" id="e1">Tu</div><div class="abs" id="e2">Cerebro</div>
+  <svg class="abs" id="traz" viewBox="0 0 420 70"><path pathLength="1" d="M10 40 C120 70 300 66 410 18"/></svg>
+</div>
+<script>
+const DUR = 3.6;
+const tl = gsap.timeline({ paused: true });
+// Azar con semilla: siempre sale igual en cada render.
+let _s = 7; const azar = () => ((_s = (_s * 16807) % 2147483647) / 2147483647);
+tl.fromTo('#circ', { scale: .02, opacity: 0 }, { opacity: 1, duration: .15 }, .1);
+tl.fromTo('#circ', { scale: .02 }, { scale: 1, duration: 1.17, ease: 'power2.inOut', immediateRender: false }, .1);
+tl.fromTo('#e1', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, .8);
+tl.fromTo('#e2', { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out' }, 1.25);
+tl.to('#traz path', { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut' }, 1.8);
+tl.to(['#circ', '#e1', '#e2', '#traz'], { opacity: 0, duration: .3, ease: 'power2.in' }, DUR - .35);
+tl.to({}, { duration: DUR }, 0);
+window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
